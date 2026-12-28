@@ -26,8 +26,19 @@ app.use((err, req, res, next) => {
 });
 
 // ── CORS ──────────────────────────────────────────────────────────────────
+const ALLOWED_ORIGINS = new Set([
+  'https://sumic.pages.dev',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+]);
 app.use((req, res, next) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const origin = req.headers.origin;
+  if (origin && (ALLOWED_ORIGINS.has(origin) || /^https:\/\/[a-z0-9-]+\.sumic\.pages\.dev$/i.test(origin))) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  } else if (!origin) {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+  }
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.sendStatus(204);
@@ -291,7 +302,7 @@ async function fetchSpotifyPlaylistTracks(playlistId) {
           [];
         const title = json?.props?.pageProps?.state?.data?.entity?.name || 'Spotify Playlist';
         if (tracks.length > 0) {
-          const list = tracks.slice(0, 100).map(t => ({
+          const list = tracks.slice(0, 200).map(t => ({
             title: t.title || t.name || t.track?.name || 'Unknown',
             artist: t.subtitle || t.artists?.map(a => a.name).join(', ') || t.track?.artists?.[0]?.name || t.track?.artists?.map(a => a.name).join(', ') || '',
           })).filter(t => t.title !== 'Unknown');
@@ -510,7 +521,7 @@ app.post('/api/import-playlist', async (req, res) => {
 
     const tracks = [];
     const batchSize = 10;
-    for (let i = 0; i < Math.min(queries.length, 60); i += batchSize) {
+    for (let i = 0; i < Math.min(queries.length, 200); i += batchSize) {
       const batch = queries.slice(i, i + batchSize);
       const results = await Promise.all(batch.map(q => searchOneTrack(q)));
       for (const t of results) {
@@ -631,6 +642,11 @@ app.post('/api/import-youtube-playlist', async (req, res) => {
     res.status(500).json({ error: e.message || 'Unable to import YouTube playlist.' });
   }
 });
+
+// ── Clean page routes (matches Cloudflare Pages behavior) ─────────────────
+app.get('/login', (req, res) => res.sendFile(path.join(__dirname, 'public', 'login.html')));
+app.get('/terms', (req, res) => res.sendFile(path.join(__dirname, 'public', 'terms.html')));
+app.get('/privacy', (req, res) => res.sendFile(path.join(__dirname, 'public', 'privacy.html')));
 
 // ── Fallback → index.html (SPA) ───────────────────────────────────────────
 app.get('*', (req, res) => {

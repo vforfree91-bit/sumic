@@ -5,6 +5,45 @@
  */
 (function () {
   'use strict';
+  /* ── INLINE SVG ICON SYSTEM ── */
+  const SVG_PATHS = {
+    play: '<polygon points="6 4 20 12 6 20 6 4" />',
+    pause: '<rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" />',
+    plus: '<line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />',
+    heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />',
+    music: '<path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />',
+    list: '<line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" /><line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" />',
+    import: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><path d="M12 18v-6" /><polyline points="9 15 12 18 15 15" />',
+    arrowLeft: '<line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" />',
+    edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />',
+    trash: '<polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" /><path d="M10 11v6" /><path d="M14 11v6" /><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />',
+    times: '<line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />',
+    search: '<circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />',
+    history: '<polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />',
+    repeat: '<polyline points="17 1 21 5 17 9" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><polyline points="7 23 3 19 7 15" /><path d="M21 13v2a4 4 0 0 1-4 4H3" />',
+    repeatOne: '<polyline points="17 1 21 5 17 9" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><polyline points="7 23 3 19 7 15" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /><path d="M11 10h1v4" />',
+    chevronUp: '<polyline points="18 15 12 9 6 15" />',
+    chevronDown: '<polyline points="6 9 12 15 18 9" />',
+    volHigh: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" /><path d="M19.07 4.93a10 10 0 0 1 0 14.14" />',
+    volLow: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" />',
+    volMute: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" />',
+    alert: '<circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />',
+    check: '<circle cx="12" cy="12" r="10" /><polyline points="9 12 11 14 15 10" />',
+    info: '<circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" />',
+    spinner: '<path d="M21 12a9 9 0 1 1-6.219-8.56" />',
+  };
+
+  function svgIcon(name, cls = '') {
+    const className = cls ? `icon ${cls}` : 'icon';
+    return `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true">${SVG_PATHS[name] || SVG_PATHS.music}</svg>`;
+  }
+
+  function thumbFallback(imgEl) {
+    if (imgEl && imgEl.parentElement) {
+      imgEl.parentElement.innerHTML = svgIcon('music');
+    }
+  }
+
   // API BASE CONFIGURATION (Set this to your Render backend URL when deploying to Cloudflare Pages)
   const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
     ? (window.location.port === '3000' ? '' : 'http://localhost:3000')
@@ -40,8 +79,8 @@
       title: 'Focus Flow',
       description: 'Curated beats that help you stay in the zone for longer.',
       tracks: [
-        { id: 'jfKfPfyJRdk', title: 'Focus Flow', author: 'Deep work and calm energy.', thumbnail: 'https://img.youtube.com/vi/jfKfPfyJRdk/mqdefault.jpg' },
-        { id: '4NRXx6U8ABQ', title: 'Night Drive', author: 'Smooth soundtracks for late nights.', thumbnail: 'https://img.youtube.com/vi/4NRXx6U8ABQ/mqdefault.jpg' },
+        { id: 'rFZHOHl-L8A', title: 'Focus Flow', author: 'Deep work and calm energy.', thumbnail: 'https://img.youtube.com/vi/rFZHOHl-L8A/mqdefault.jpg' },
+        { id: '4xDzrJKXOOY', title: 'Night Drive', author: 'Smooth soundtracks for late nights.', thumbnail: 'https://img.youtube.com/vi/4xDzrJKXOOY/mqdefault.jpg' },
       ],
       type: 'custom',
       owner: 'Sumic'
@@ -125,7 +164,7 @@
   // Rich genre-wise song library with verified YouTube IDs and zero duplication
   const homeData = {
     hero: {
-      tag: 'CURATED PLAYLIST',
+      tag: 'Curated playlist',
       title: 'R&B Hits',
       subtitle: 'The Weeknd, Beyoncé, Usher, SZA, Mario, Frank Ocean, Daniel Caesar, Giveon',
       likes: '50,056 Likes',
@@ -143,7 +182,7 @@
         tracks: [
           { title: 'Blinding Lights', artist: 'The Weeknd', videoId: '4NRXx6U8ABQ', tag: 'R&B' },
           { title: 'Die For You', artist: 'The Weeknd', videoId: 'uPD0QOGTmMI', tag: 'R&B' },
-          { title: 'Starboy', artist: 'The Weeknd ft. Daft Punk', videoId: 'AJtDXIazrMo', tag: 'R&B' },
+          { title: 'Starboy', artist: 'The Weeknd ft. Daft Punk', videoId: '34Na4j8AVgA', tag: 'R&B' },
           { title: 'Save Your Tears', artist: 'The Weeknd', videoId: 'LIIDh-qI9oI', tag: 'R&B' },
           { title: 'Earned It', artist: 'The Weeknd', videoId: 'waU75jdUnYw', tag: 'Soul' },
           { title: "Can't Feel My Face", artist: 'The Weeknd', videoId: 'dqt8Z1k0oWQ', tag: 'R&B' }
@@ -155,12 +194,12 @@
         subtitle: 'The biggest anthems streaming across global charts right now',
         tracks: [
           { title: 'Levitating', artist: 'Dua Lipa', videoId: 'TUVcZfQe-Kw', tag: 'Pop' },
-          { title: "Don't Start Now", artist: 'Dua Lipa', videoId: 'oygrmJFkg68', tag: 'Pop' },
+          { title: "Don't Start Now", artist: 'Dua Lipa', videoId: 'oygrmJFKYZY', tag: 'Pop' },
           { title: 'Shape of You', artist: 'Ed Sheeran', videoId: 'JGwWNGJdvx8', tag: 'Pop' },
           { title: 'Flowers', artist: 'Miley Cyrus', videoId: 'G7KNmW9a75Y', tag: 'Pop' },
           { title: 'As It Was', artist: 'Harry Styles', videoId: 'H5v3kku4y6Q', tag: 'Pop' },
           { title: 'Cruel Summer', artist: 'Taylor Swift', videoId: 'ic8j13piAhQ', tag: 'Pop' },
-          { title: 'Calm Down', artist: 'Rema & Selena Gomez', videoId: 'WcYOCfyGSiU', tag: 'Afropop' },
+          { title: 'Calm Down', artist: 'Rema & Selena Gomez', videoId: 'WcIcVapfqXw', tag: 'Afropop' },
           { title: 'Anti-Hero', artist: 'Taylor Swift', videoId: 'b1kbLwvqugk', tag: 'Pop' }
         ]
       },
@@ -172,7 +211,7 @@
           { title: 'Stay', artist: 'The Kid LAROI & Justin Bieber', videoId: 'kTJczUoc26U', tag: 'Hip-Hop' },
           { title: 'Sunflower', artist: 'Post Malone & Swae Lee', videoId: 'ApXoWvfEYVU', tag: 'Hip-Hop' },
           { title: 'Industry Baby', artist: 'Lil Nas X & Jack Harlow', videoId: 'UTHLKHL_whs', tag: 'Trap' },
-          { title: 'Rockstar', artist: 'Post Malone ft. 21 Savage', videoId: 'UceaB440i45', tag: 'Trap' },
+          { title: 'Rockstar', artist: 'Post Malone ft. 21 Savage', videoId: 'UceaB4D0jpo', tag: 'Trap' },
           { title: 'Circles', artist: 'Post Malone', videoId: 'wXhTHyIgQ_U', tag: 'Hip-Hop' },
           { title: "God's Plan", artist: 'Drake', videoId: 'xpVfcZ0ZcFM', tag: 'Hip-Hop' }
         ]
@@ -208,7 +247,7 @@
         title: 'Lo-Fi, Focus & Late Night Soundtracks',
         subtitle: 'Chill analog beats, soft vinyl crackle and deep work frequencies',
         tracks: [
-          { title: 'Focus Flow', artist: 'Lofi Fruits Music', videoId: 'jfKfPfyJRdk', tag: 'Lo-Fi' },
+          { title: 'Focus Flow', artist: 'Lofi Girl', videoId: 'rFZHOHl-L8A', tag: 'Lo-Fi' },
           { title: 'Night Drive', artist: 'Synthwave Soundscapes', videoId: '4xDzrJKXOOY', tag: 'Chill' },
           { title: 'Coffee Shop Ambience', artist: 'Calm Beats Lab', videoId: 'lTRiuFIWV54', tag: 'Study' },
           { title: 'Rainy Evening Lo-Fi', artist: 'Chilled Beats', videoId: '5qap5aO4i9A', tag: 'Lo-Fi' },
@@ -223,14 +262,15 @@
         tracks: [
           { title: 'Believer', artist: 'Imagine Dragons', videoId: '7wtfhZwyrcc', tag: 'Rock' },
           { title: 'Counting Stars', artist: 'OneRepublic', videoId: 'hT_nvWreIhg', tag: 'Pop Rock' },
-          { title: 'Radioactive', artist: 'Imagine Dragons', videoId: 'ktvTqvkFYfc', tag: 'Alt Rock' },
+          { title: 'Radioactive', artist: 'Imagine Dragons', videoId: 'R_BO8C05XLA', tag: 'Alt Rock' },
           { title: 'Demons', artist: 'Imagine Dragons', videoId: 'mWRsgZuwf_8', tag: 'Rock' },
-          { title: 'Shut Up and Dance', artist: 'WALK THE MOON', videoId: '6JCLY0RmxwQ', tag: 'Indie Rock' }
+          { title: 'Shut Up and Dance', artist: 'WALK THE MOON', videoId: '6JCLY0Rlx6Q', tag: 'Indie Rock' },
+          { title: 'In The End', artist: 'Linkin Park', videoId: 'eVTXPUF4Oz4', tag: 'Rock' }
         ]
       }
     ],
     playlists: [
-      { title: 'Focus Flow', description: 'Deep work and calm energy for productive sessions.', videoId: 'jfKfPfyJRdk' },
+      { title: 'Focus Flow', description: 'Deep work and calm energy for productive sessions.', videoId: 'rFZHOHl-L8A' },
       { title: 'Night Drive', description: 'Smooth synthwave soundtracks for late night journeys.', videoId: '4xDzrJKXOOY' },
       { title: 'Weekend Vibes', description: 'Bright, upbeat songs for your best days.', videoId: 'TUVcZfQe-Kw' },
       { title: 'Sunset Sessions', description: 'Warm melodies and sunset chords for easy evenings.', videoId: 'H5v3kku4y6Q' }
@@ -241,11 +281,11 @@
         { title: 'Boards of Canada (Full)', time: '4 Oct', videoId: 'dX3k_QDnzHE', subtitle: 'Electronic Mix' },
         { title: '10122 at Prince Bar', time: '22 Sep', videoId: '4NRXx6U8ABQ', subtitle: 'R&B Live' },
         { title: 'Kwas Playlist', time: '14 Sep', videoId: 'kTJczUoc26U', subtitle: 'Urban Beats' },
-        { title: 'Library Music', time: '11 Sep', videoId: 'jfKfPfyJRdk', subtitle: 'Study & Work' }
+        { title: 'Library Music', time: '11 Sep', videoId: 'rFZHOHl-L8A', subtitle: 'Study & Work' }
       ],
       podcasts: [
         { title: 'Sound Architecture', time: 'Yesterday', videoId: 'E07s5ZYygMg', subtitle: 'Episode 42 • 54m' },
-        { title: 'Beatmaking Philosophy', time: '3 Oct', videoId: 'AJtDXIazrMo', subtitle: 'Episode 18 • 41m' },
+        { title: 'Beatmaking Philosophy', time: '3 Oct', videoId: '34Na4j8AVgA', subtitle: 'Episode 18 • 41m' },
         { title: 'The Vinyl Diaries', time: '28 Sep', videoId: '8UVNT4wvIGY', subtitle: 'Episode 09 • 38m' }
       ],
       albums: [
@@ -390,7 +430,7 @@
     try {
       yt = new YT.Player('ytPlayer', {
         height: '1', width: '1',
-        playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, modestbranding: 1, rel: 0, playsinline: 1, mute: 0 },
+        playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, modestbranding: 1, rel: 0, playsinline: 1, mute: 0, origin: window.location.origin },
         events: {
           onReady: () => {
             ytOk = true;
@@ -617,7 +657,7 @@
     if (st.track) items.push({ ...st.track, nowPlaying: true });
     st.queue.forEach((item, index) => items.push({ ...item, queueIndex: index }));
     if (!items.length) {
-      wrap.innerHTML = '<div class="empty-hint"><i class="fas fa-list"></i><p>Your playlist drawer is empty.</p><span>Queue a song to fill it with momentum.</span></div>';
+      wrap.innerHTML = `<div class="empty-hint">${svgIcon('list')}<p>Your playlist drawer is empty</p><span>Queue a song to add it here</span></div>`;
       return;
     }
     wrap.innerHTML = items.map((item) => {
@@ -625,7 +665,7 @@
       const clickAction = item.nowPlaying ? 'S.expand()' : `S.playDrawerItem(${queueIndex})`;
       return `
         <div class="drawer-item${item.nowPlaying ? ' active' : ''}" onclick="${clickAction}">
-          <div class="drawer-thumb">${item.thumbnail ? `<img src="${item.thumbnail}" alt="" loading="lazy">` : '<i class="fas fa-music"></i>'}</div>
+          <div class="drawer-thumb">${item.thumbnail ? `<img src="${item.thumbnail}" alt="" loading="lazy" onerror="S._thumbFallback(this)">` : svgIcon('music')}</div>
           <div class="drawer-info">
             <div class="drawer-title">${esc(item.title)}</div>
             <div class="drawer-meta">${esc(item.author || 'Queued track')}${item.isAutoplay ? ' <span class="q-badge-autoplay">Autoplay</span>' : ''}</div>
@@ -948,34 +988,36 @@
       const status = document.getElementById('importStatus');
 
       if (!link) {
-        toast('Paste a Spotify playlist link first', 'err');
-        announce('Paste a Spotify playlist link first');
+        toast('Paste a Spotify or YouTube playlist link first', 'err');
+        announce('Paste a Spotify or YouTube playlist link first');
         return;
       }
 
-      // Basic URL validation
-      if (!link.includes('spotify.com/playlist') && !link.startsWith('spotify:playlist:')) {
-        toast('Please paste a valid Spotify playlist link', 'err');
+      const isSpotify = link.includes('spotify.com/playlist') || link.startsWith('spotify:playlist:');
+      const isYoutube = /(?:youtube\.com|youtu\.be).*[?&]list=/i.test(link) || /^(PL|RD|OLAK5uy_)/i.test(link);
+      if (!isSpotify && !isYoutube) {
+        toast('Please paste a valid Spotify or YouTube playlist link', 'err');
         return;
       }
 
       if (btn) {
         btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right:6px"></i>Importing…';
+        btn.innerHTML = `${svgIcon('spinner', 'icon-spin')}<span>Importing…</span>`;
       }
       if (status) {
-        status.innerHTML = '<div class="import-summary"><i class="fas fa-compact-disc fa-spin" style="color:var(--primary);margin-right:8px"></i><span>Fetching tracks from Spotify…</span></div>';
+        status.innerHTML = `<div class="import-summary"><span class="import-summary-row">${svgIcon('spinner', 'icon-spin')}<span>Fetching tracks from ${isYoutube ? 'YouTube' : 'Spotify'}…</span></span></div>`;
       }
 
       try {
-        const res = await fetch(`${API_BASE}/api/import-playlist`, {
+        const endpoint = isYoutube ? '/api/import-youtube-playlist' : '/api/import-playlist';
+        const res = await fetch(`${API_BASE}${endpoint}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ url: link }),
         });
 
-        if (status) {
-          status.innerHTML = '<div class="import-summary"><i class="fas fa-magnifying-glass fa-beat" style="color:var(--primary);margin-right:8px"></i><span>Searching YouTube for tracks…</span></div>';
+        if (status && isSpotify) {
+          status.innerHTML = `<div class="import-summary"><span class="import-summary-row">${svgIcon('search')}<span>Searching YouTube for tracks…</span></span></div>`;
         }
 
         const raw = await res.text();
@@ -1000,7 +1042,7 @@
         toast(e.message || 'Import failed', 'err');
         announce('Import failed');
         if (status) {
-          status.innerHTML = `<div class="import-summary" style="color:#ef4444"><i class="fas fa-circle-exclamation" style="margin-right:8px"></i><span>${esc(e.message || 'Import failed')}</span></div>`;
+          status.innerHTML = `<div class="import-summary" style="color:var(--danger)"><span class="import-summary-row">${svgIcon('alert')}<span>${esc(e.message || 'Import failed')}</span></span></div>`;
         }
       } finally {
         if (btn) {
@@ -1048,9 +1090,9 @@
         const app = document.getElementById('app');
         if (app) app.classList.add('leaving');
         if (window.triggerPageTransition) {
-          window.triggerPageTransition('login.html');
+          window.triggerPageTransition('/login');
         } else {
-          setTimeout(() => { window.location.href = 'login.html'; }, 420);
+          setTimeout(() => { window.location.href = '/login'; }, 420);
         }
       }
     },
@@ -1185,7 +1227,7 @@
     clearSearch() {
       document.getElementById('searchQ').value = '';
       document.getElementById('xBtn').style.display = 'none';
-      document.getElementById('results').innerHTML = '<div class="empty-hint"><i class="fas fa-music"></i><p>Start typing to find music</p></div>';
+      document.getElementById('results').innerHTML = `<div class="empty-hint">${svgIcon('music')}<p>Start typing to find music</p></div>`;
       st.results = [];
     },
 
@@ -1300,8 +1342,8 @@
       const modes = ['off', 'all', 'one'];
       st.repeatMode = modes[(modes.indexOf(st.repeatMode) + 1) % 3];
       const innerHtml = st.repeatMode === 'one'
-        ? '<i class="fas fa-repeat-1" style="font-size:11px"></i>'
-        : '<i class="fas fa-repeat"></i>';
+        ? svgIcon('repeatOne')
+        : svgIcon('repeat');
       ['repeatBtn', 'npRepeatBtn'].forEach(id => {
         const btn = document.getElementById(id);
         if (btn) {
@@ -1317,7 +1359,7 @@
       document.getElementById('fullplayer')?.classList.toggle('open', st.expanded);
       document.getElementById('npbar')?.classList.toggle('hide', st.expanded);
       const b = document.getElementById('expandBtn');
-      if (b) b.innerHTML = `<i class="fas fa-chevron-${st.expanded ? 'down' : 'up'}"></i>`;
+      if (b) b.innerHTML = svgIcon(st.expanded ? 'chevronDown' : 'chevronUp');
       if (st.expanded) {
         S.closePlaylistDrawer();
         setTimeout(scrollActiveLyricToCenter, 100);
@@ -1388,16 +1430,16 @@
       const grid = document.getElementById('myPlaylistsGrid');
       if (!grid) return;
       if (!st.playlists.length) {
-        grid.innerHTML = '<div class="page-empty"><i class="fas fa-music"></i><p>No playlists available.</p></div>';
+        grid.innerHTML = `<div class="page-empty">${svgIcon('music')}<p>No playlists available</p></div>`;
         return;
       }
       grid.innerHTML = st.playlists.map(playlist => `
-        <article class="music-card" onclick="S.viewPlaylist('${playlist.id}', 'playlist')">
+        <article class="music-card" onclick="S.viewPlaylist('${quoteJs(playlist.id)}', 'playlist')">
           <div class="music-card-icon">
-            <i class="fas ${playlist.type === 'imported' ? 'fa-file-import' : 'fa-list'}"></i>
+            ${svgIcon(playlist.type === 'imported' ? 'import' : 'list')}
           </div>
           <h3 class="music-card-title">${esc(playlist.title)}</h3>
-          <p class="music-card-meta">${playlist.tracks.length} tracks • ${esc(playlist.owner || 'User')}</p>
+          <p class="music-card-meta">${playlist.tracks.length} tracks · ${esc(playlist.owner || 'User')}</p>
           ${playlist.type === 'imported' ? '<span class="music-card-badge">Imported</span>' : ''}
         </article>
       `).join('');
@@ -1418,31 +1460,31 @@
       detailContainer.innerHTML = `
         <div class="playlist-detail-header">
           <button class="ghost-btn" type="button" onclick="S.backToPlaylists()">
-            <i class="fas fa-arrow-left"></i> Back to Playlists
+            ${svgIcon('arrowLeft')}<span>Back to playlists</span>
           </button>
           <div class="playlist-detail-top">
             <div class="playlist-detail-info">
               <div class="playlist-detail-badge">
-                <i class="fas ${playlist.type === 'imported' ? 'fa-file-import' : 'fa-music'}"></i>
+                ${svgIcon(playlist.type === 'imported' ? 'import' : 'music')}
               </div>
               <div>
                 <div class="playlist-detail-title-row">
                   <h2 id="detailPlaylistTitle">${esc(playlist.title)}</h2>
                   <button class="ghost-btn" type="button" onclick="S.startRenamePlaylist('${playlist.id}', 'playlist')">
-                    <i class="fas fa-edit"></i> Rename
+                    ${svgIcon('edit')}<span>Rename</span>
                   </button>
-                  ${playlist.type === 'imported' ? `<button class="danger-btn" type="button" onclick="S.deletePlaylist('${playlist.id}', 'playlist')"><i class="fas fa-trash"></i> Delete</button>` : ''}
+                  ${playlist.type === 'imported' ? `<button class="danger-btn" type="button" onclick="S.deletePlaylist('${playlist.id}', 'playlist')">${svgIcon('trash')}<span>Delete</span></button>` : ''}
                 </div>
-                <p class="playlist-detail-sub">${playlist.tracks.length} tracks • Created by ${esc(playlist.owner || 'User')}</p>
+                <p class="playlist-detail-sub">${playlist.tracks.length} tracks · Created by ${esc(playlist.owner || 'User')}</p>
               </div>
             </div>
             <button class="primary-btn" type="button" onclick="S.playPlaylist('${playlist.id}')">
-              <i class="fas fa-play"></i> Play All
+              ${svgIcon('play')}<span>Play all</span>
             </button>
           </div>
 
           <div id="renameFormContainer-${playlist.id}" class="rename-inline-panel" style="display: none;">
-            <label class="import-label" for="renameInput-${playlist.id}">Rename Playlist</label>
+            <label class="import-label" for="renameInput-${playlist.id}">Rename playlist</label>
             <div class="rename-inline-row">
               <input type="text" id="renameInput-${playlist.id}" value="${esc(playlist.title)}">
               <button class="primary-btn" type="button" onclick="S.saveRenamePlaylist('${playlist.id}', 'playlist')">Save</button>
@@ -1455,14 +1497,14 @@
           ${playlist.tracks.map((track, idx) => `
             <div class="track-item" onclick="S.playTrackFromPlaylist('${playlist.id}', ${idx})">
               <span class="track-num">${idx + 1}</span>
-              <div class="track-thumb">${track.thumbnail ? `<img src="${track.thumbnail}" alt="" loading="lazy">` : '<i class="fas fa-music"></i>'}</div>
+              <div class="track-thumb">${track.thumbnail ? `<img src="${track.thumbnail}" alt="" loading="lazy" onerror="S._thumbFallback(this)">` : svgIcon('music')}</div>
               <div class="track-info">
                 <div class="track-title">${esc(track.title)}</div>
                 <div class="track-artist">${esc(track.author || 'Playlist track')}</div>
               </div>
               <div class="track-actions">
-                <button class="action-btn play-circle" type="button" onclick="event.stopPropagation();S.playTrackFromPlaylist('${playlist.id}', ${idx})">
-                  <i class="fas fa-play"></i>
+                <button class="action-btn play-circle" type="button" aria-label="Play ${esc(track.title)}" onclick="event.stopPropagation();S.playTrackFromPlaylist('${playlist.id}', ${idx})">
+                  ${svgIcon('play')}
                 </button>
               </div>
             </div>
@@ -1607,7 +1649,7 @@
       const catLabel = document.getElementById('homeCurrentCategory');
       const genreObj = (homeData.genres || []).find(g => g.id === genreId);
       if (catLabel) {
-        catLabel.textContent = genreObj ? genreObj.title : 'For You';
+        catLabel.textContent = genreObj ? genreObj.title : 'For you';
       }
       const bentoRow = document.getElementById('homeBentoRow');
       if (bentoRow) {
@@ -1738,19 +1780,20 @@
         } catch (e) { }
       }
 
-      const pct = dur ? (cur / dur) * 100 : 0;
+      const safeCur = dur > 0 ? Math.min(cur, dur) : 0;
+      const pct = dur ? (safeCur / dur) * 100 : 0;
       const nf = document.getElementById('npFill'), ff = document.getElementById('fpFill');
-      syncLyrics(cur);
+      syncLyrics(safeCur);
       if (nf) nf.style.width = pct + '%';
       if (ff) ff.style.width = pct + '%';
       const fc = document.getElementById('fpCur'), fd = document.getElementById('fpDur');
-      if (fc) fc.textContent = fmt(cur);
+      if (fc) fc.textContent = fmt(safeCur);
       if (fd) fd.textContent = fmt(dur);
       const nc = document.getElementById('npCur'), nd = document.getElementById('npDur');
-      if (nc) nc.textContent = fmt(cur);
+      if (nc) nc.textContent = fmt(safeCur);
       if (nd) nd.textContent = fmt(dur);
 
-      localStorage.setItem('sumic_time', cur);
+      if (dur > 0) localStorage.setItem('sumic_time', safeCur);
 
       // Set progress degrees for vinyl card outline progress circle
       const deg = (pct / 100) * 360;
@@ -1761,6 +1804,8 @@
     }, 500);
   }
   function tickStop() { if (st.timer) { clearInterval(st.timer); st.timer = null; } }
+
+  S._thumbFallback = thumbFallback;
 
   /* ── SPIN ── */
   function spin(on) {
@@ -1778,10 +1823,10 @@
 
   /* ── ICONS ── */
   function setIcons(playing) {
-    const ic = playing ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
+    const ic = svgIcon(playing ? 'pause' : 'play');
     const np = document.getElementById('npPlay'), fp = document.getElementById('fpPlay');
     if (np) np.innerHTML = ic;
-    if (fp) fp.innerHTML = ic;
+    if (fp) fp.innerHTML = playing ? svgIcon('pause', 'icon-lg') : svgIcon('play', 'icon-lg');
   }
 
   function updVolIcon() {
@@ -1789,7 +1834,7 @@
       try { return yt.isMuted(); } catch (e) { return false; }
     })());
     const low = muted || st.vol < .01;
-    const iconHtml = `<i class="fas fa-volume-${low ? 'xmark' : st.vol < .5 ? 'low' : 'high'}"></i>`;
+    const iconHtml = svgIcon(low ? 'volMute' : st.vol < .5 ? 'volLow' : 'volHigh');
 
     // Update both volume buttons
     ['volBtn', 'npVolBtn'].forEach(id => {
@@ -1839,12 +1884,12 @@
       };
       img.onerror = () => {
         th.classList.remove('loading');
-        th.innerHTML = '<i class="fas fa-music"></i>';
+        th.innerHTML = svgIcon('music');
       };
       img.src = t.thumbnail;
     } else {
       th.classList.remove('loading');
-      th.innerHTML = '<i class="fas fa-music"></i>';
+      th.innerHTML = svgIcon('music');
     }
   }
 
@@ -1862,14 +1907,14 @@
     // Update vinyl center art
     const centerArt = document.getElementById('fpCenterArt');
     if (centerArt) centerArt.innerHTML = t.thumbnail
-      ? `<img src="${t.thumbnail}" alt="" onerror="this.parentElement.innerHTML='<i class=\\'fas fa-music\\'></i>'">`
-      : '<i class="fas fa-music"></i>';
+      ? `<img src="${t.thumbnail}" alt="" onerror="S._thumbFallback(this)">`
+      : svgIcon('music', 'icon-lg');
 
     // Update bar thumb
     const barThumb = document.getElementById('fpBarThumb');
     if (barThumb) barThumb.innerHTML = t.thumbnail
-      ? `<img src="${t.thumbnail}" alt="" onerror="this.parentElement.innerHTML='<i class=\\'fas fa-music\\'></i>'">`
-      : '<i class="fas fa-music"></i>';
+      ? `<img src="${t.thumbnail}" alt="" onerror="S._thumbFallback(this)">`
+      : svgIcon('music');
 
     // Background
     const bg = document.getElementById('fpBg');
@@ -1880,18 +1925,18 @@
   function updQueue() {
     const el = document.getElementById('queueList'); if (!el) return;
     if (!st.queue.length) {
-      el.innerHTML = '<div class="empty-hint"><i class="fas fa-music"></i><p>Queue is empty</p><span>Search for songs to add them</span></div>';
+      el.innerHTML = `<div class="empty-hint">${svgIcon('music')}<p>Queue is empty</p><span>Search for songs to add them</span></div>`;
     } else {
       el.innerHTML = st.queue.map((t, i) => `
         <div class="track-item" onclick="S.playFromQueue(${i})">
           <span class="track-num">${i + 1}</span>
-          <div class="track-thumb">${t.thumbnail ? `<img src="${t.thumbnail}" alt="" onerror="this.parentElement.innerHTML='<i class=\\'fas fa-music\\'></i>'">` : '<i class="fas fa-music"></i>'}</div>
+          <div class="track-thumb">${t.thumbnail ? `<img src="${t.thumbnail}" alt="" onerror="S._thumbFallback(this)">` : svgIcon('music')}</div>
           <div class="track-info">
             <div class="track-title">${esc(t.title)}</div>
             <div class="track-artist">${esc(t.author || '--')}${t.isAutoplay ? ' <span class="q-badge-autoplay">Autoplay</span>' : ''}</div>
           </div>
           <div class="track-actions">
-            <button class="action-btn" type="button" onclick="event.stopPropagation();S.rmQueue(${i})"><i class="fas fa-times"></i></button>
+            <button class="action-btn" type="button" aria-label="Remove from queue" onclick="event.stopPropagation();S.rmQueue(${i})">${svgIcon('times')}</button>
           </div>
         </div>`).join('');
     }
@@ -1913,7 +1958,7 @@
     wrap.style.display = 'block';
     items.innerHTML = next3.map((t, i) => `
       <div class="fp-q-item" onclick="S.playFromQueue(${i})">
-        <div class="fp-qt">${t.thumbnail ? `<img src="${t.thumbnail}" alt="" onerror="this.parentElement.innerHTML='<i class=\\'fas fa-music\\'></i>'">` : '<i class="fas fa-music"></i>'}</div>
+        <div class="fp-qt">${t.thumbnail ? `<img src="${t.thumbnail}" alt="" onerror="S._thumbFallback(this)">` : svgIcon('music')}</div>
         <div class="fp-qi"><div class="fp-qn">${esc(t.title)}</div><div class="fp-qa">${esc(t.author || '--')}</div></div>
       </div>`).join('');
   }
@@ -1921,7 +1966,7 @@
   /* ── RESULTS ── */
   function renderResults(res, q) {
     const el = document.getElementById('results'); if (!el) return;
-    if (!res.length) { el.innerHTML = `<div class="empty-hint"><i class="fas fa-circle-exclamation"></i><p>No results for "${esc(q)}"</p></div>`; return; }
+    if (!res.length) { el.innerHTML = `<div class="empty-hint">${svgIcon('alert')}<p>No results for "${esc(q)}"</p></div>`; return; }
 
     const artistName = (res[0]?.author || '').split(' - ')[0] || res[0]?.author || q;
     const artistCatalog = homeData.artists.find(a => a.name.toLowerCase() === artistName.toLowerCase() || q.toLowerCase().includes(a.name.toLowerCase()));
@@ -1950,15 +1995,15 @@
         ${res.map((r, i) => `
           <div class="track-item" data-vid="${r.id}" data-i="${i + 1}" onclick="S.playAt(${i})">
             <span class="track-num">${i + 1}</span>
-            <div class="track-thumb">${r.thumbnail ? `<img src="${r.thumbnail}" alt="" loading="lazy" onerror="this.parentElement.innerHTML='<i class=\\'fas fa-music\\'></i>'">` : '<i class="fas fa-music"></i>'}</div>
+            <div class="track-thumb">${r.thumbnail ? `<img src="${r.thumbnail}" alt="" loading="lazy" onerror="S._thumbFallback(this)">` : svgIcon('music')}</div>
             <div class="track-info">
               <div class="track-title">${esc(r.title)}</div>
-              <div class="track-artist">${esc(r.author || '')}${r.duration ? ' • ' + fmtDur(r.duration) : ''}</div>
+              <div class="track-artist">${esc(r.author || '')}${r.duration ? ' · ' + fmtDur(r.duration) : ''}</div>
             </div>
             <div class="track-actions">
-              <button class="action-btn play-circle" type="button" onclick="event.stopPropagation();S.playAt(${i})"><i class="fas fa-play"></i></button>
-              <button class="action-btn" type="button" onclick="event.stopPropagation();S.addToQueue('${r.id}','${quoteJs(r.title)}','${quoteJs(r.author || '')}','${quoteJs(r.thumbnail || '')}','${r.duration || ''}')"><i class="fas fa-plus"></i></button>
-              <button class="action-btn ${isLiked(r.id) ? 'active' : ''}" type="button" onclick="event.stopPropagation();S.toggleLike('${r.id}','${quoteJs(r.title)}','${quoteJs(r.author || '')}','${quoteJs(r.thumbnail || '')}','${r.duration || ''}')"><i class="fas fa-heart"></i></button>
+              <button class="action-btn play-circle" type="button" aria-label="Play ${esc(r.title)}" onclick="event.stopPropagation();S.playAt(${i})">${svgIcon('play')}</button>
+              <button class="action-btn" type="button" aria-label="Queue ${esc(r.title)}" onclick="event.stopPropagation();S.addToQueue('${r.id}','${quoteJs(r.title)}','${quoteJs(r.author || '')}','${quoteJs(r.thumbnail || '')}','${r.duration || ''}')">${svgIcon('plus')}</button>
+              <button class="action-btn ${isLiked(r.id) ? 'active' : ''}" type="button" aria-label="Like ${esc(r.title)}" onclick="event.stopPropagation();S.toggleLike('${r.id}','${quoteJs(r.title)}','${quoteJs(r.author || '')}','${quoteJs(r.thumbnail || '')}','${r.duration || ''}')">${svgIcon('heart')}</button>
             </div>
           </div>`).join('')}
       </div>`;
@@ -1969,7 +2014,7 @@
       const isNow = el.dataset.vid === vid;
       el.classList.toggle('now', isNow);
       const num = el.querySelector('.track-num');
-      if (num) num.innerHTML = isNow ? '<i class="fas fa-volume-high" style="font-size:10px;color:var(--accent)"></i>' : el.dataset.i;
+      if (num) num.innerHTML = isNow ? svgIcon('volHigh') : el.dataset.i;
     });
   }
 
@@ -1989,7 +2034,7 @@
     wrap.style.display = 'block';
     chips.innerHTML = st.recent.map(q => `
       <button class="chip" onclick="S.quick('${esc(q).replace(/'/g, "\\'")}')">
-        <i class="fas fa-clock-rotate-left" style="font-size:10px;margin-right:5px"></i>${esc(q)}
+        ${svgIcon('history')}<span>${esc(q)}</span>
       </button>`).join('');
   }
 
@@ -2004,9 +2049,9 @@
     if (!st.liked.length) {
       wrap.innerHTML = `
         <div class="page-empty">
-          <i class="fas fa-heart"></i>
-          <p>You haven’t liked any songs yet.</p>
-          <span>Tap the heart on a result to save it here.</span>
+          ${svgIcon('heart')}
+          <p>You haven’t liked any songs yet</p>
+          <span>Tap the heart on a track to save it here</span>
         </div>`;
       return;
     }
@@ -2016,15 +2061,15 @@
         ${st.liked.map((track, index) => `
           <div class="track-item" onclick="S.playLiked(${index})">
             <span class="track-num">${index + 1}</span>
-            <div class="track-thumb">${track.thumbnail ? `<img src="${track.thumbnail}" alt="" loading="lazy">` : '<i class="fas fa-music"></i>'}</div>
+            <div class="track-thumb">${track.thumbnail ? `<img src="${track.thumbnail}" alt="" loading="lazy" onerror="S._thumbFallback(this)">` : svgIcon('music')}</div>
             <div class="track-info">
               <div class="track-title">${esc(track.title)}</div>
               <div class="track-artist">${esc(track.author || 'Liked song')}</div>
             </div>
             <div class="track-actions">
-              <button class="action-btn play-circle" type="button" onclick="event.stopPropagation();S.playLiked(${index})"><i class="fas fa-play"></i></button>
-              <button class="action-btn" type="button" onclick="event.stopPropagation();S.addToQueue('${track.id}','${quoteJs(track.title)}','${quoteJs(track.author || '')}','${quoteJs(track.thumbnail || '')}','${track.duration || ''}')"><i class="fas fa-plus"></i></button>
-              <button class="action-btn active" type="button" onclick="event.stopPropagation();S.removeLiked(${index})"><i class="fas fa-heart"></i></button>
+              <button class="action-btn play-circle" type="button" aria-label="Play ${esc(track.title)}" onclick="event.stopPropagation();S.playLiked(${index})">${svgIcon('play')}</button>
+              <button class="action-btn" type="button" aria-label="Queue ${esc(track.title)}" onclick="event.stopPropagation();S.addToQueue('${track.id}','${quoteJs(track.title)}','${quoteJs(track.author || '')}','${quoteJs(track.thumbnail || '')}','${track.duration || ''}')">${svgIcon('plus')}</button>
+              <button class="action-btn active" type="button" aria-label="Remove ${esc(track.title)}" onclick="event.stopPropagation();S.removeLiked(${index})">${svgIcon('heart')}</button>
             </div>
           </div>`).join('')}
       </div>`;
@@ -2040,12 +2085,12 @@
     if (importedPlaylists.length === 0) {
       wrap.innerHTML = `
         <div class="page-empty">
-          <i class="fas fa-file-import"></i>
-          <p>No playlists imported yet.</p>
-          <span>Paste a Spotify link to bring an album or playlist into your library.</span>
+          ${svgIcon('import')}
+          <p>No playlists imported yet</p>
+          <span>Paste a Spotify or YouTube link to bring a playlist into your library</span>
         </div>`;
       if (status) {
-        status.innerHTML = '<div class="import-summary"><span>Paste a Spotify playlist link to get started.</span></div>';
+        status.innerHTML = '<div class="import-summary"><span>Paste a Spotify or YouTube playlist link to begin</span></div>';
       }
       return;
     }
@@ -2057,31 +2102,31 @@
           status.innerHTML = `
             <div class="import-summary">
               <strong>${esc(playlist.title)}</strong>
-              <span>${esc(playlist.owner)} • ${playlist.tracks.length} tracks</span>
+              <span>${esc(playlist.owner)} · ${playlist.tracks.length} tracks</span>
             </div>`;
         }
 
         wrap.innerHTML = `
           <div class="import-playlist-card">
             <button class="ghost-btn" type="button" onclick="S.backToImportedPlaylists()">
-              <i class="fas fa-arrow-left"></i> Back to Imported Playlists
+              ${svgIcon('arrowLeft')}<span>Back to imported playlists</span>
             </button>
             <div class="playlist-detail-top">
               <div class="playlist-detail-info">
-                <div class="playlist-detail-badge"><i class="fas fa-file-import"></i></div>
+                <div class="playlist-detail-badge">${svgIcon('import')}</div>
                 <div>
                   <h3 id="importedDetailTitle">${esc(playlist.title)}</h3>
-                  <p class="playlist-detail-sub">${esc(playlist.owner)} • ${playlist.tracks.length} tracks</p>
+                  <p class="playlist-detail-sub">${esc(playlist.owner)} · ${playlist.tracks.length} tracks</p>
                 </div>
               </div>
               <div class="track-actions">
-                <button class="primary-btn" type="button" onclick="S.playPlaylist('${playlist.id}')"><i class="fas fa-play"></i> Play All</button>
-                <button class="ghost-btn" type="button" onclick="S.startRenamePlaylist('${playlist.id}', 'imported-detail')"><i class="fas fa-edit"></i> Rename</button>
+                <button class="primary-btn" type="button" onclick="S.playPlaylist('${playlist.id}')">${svgIcon('play')}<span>Play all</span></button>
+                <button class="ghost-btn" type="button" onclick="S.startRenamePlaylist('${playlist.id}', 'imported-detail')">${svgIcon('edit')}<span>Rename</span></button>
               </div>
             </div>
 
             <div id="renameFormContainer-imported-detail-${playlist.id}" class="rename-inline-panel" style="display: none;">
-              <label class="import-label" for="renameInput-imported-detail-${playlist.id}">Rename Playlist</label>
+              <label class="import-label" for="renameInput-imported-detail-${playlist.id}">Rename playlist</label>
               <div class="rename-inline-row">
                 <input type="text" id="renameInput-imported-detail-${playlist.id}" value="${esc(playlist.title)}">
                 <button class="primary-btn" type="button" onclick="S.saveRenamePlaylist('${playlist.id}', 'imported-detail')">Save</button>
@@ -2093,14 +2138,14 @@
               ${playlist.tracks.map((track, index) => `
                 <div class="track-item" onclick="S.playTrackFromPlaylist('${playlist.id}', ${index})">
                   <span class="track-num">${index + 1}</span>
-                  <div class="track-thumb">${track.thumbnail ? `<img src="${track.thumbnail}" alt="" loading="lazy">` : '<i class="fas fa-music"></i>'}</div>
+                  <div class="track-thumb">${track.thumbnail ? `<img src="${track.thumbnail}" alt="" loading="lazy" onerror="S._thumbFallback(this)">` : svgIcon('music')}</div>
                   <div class="track-info">
                     <div class="track-title">${esc(track.title)}</div>
-                    <div class="track-artist">${esc(track.author || 'Spotify import')}</div>
+                    <div class="track-artist">${esc(track.author || 'Imported track')}</div>
                   </div>
                   <div class="track-actions">
-                    <button class="action-btn play-circle" type="button" onclick="event.stopPropagation();S.playTrackFromPlaylist('${playlist.id}', ${index})">
-                      <i class="fas fa-play"></i>
+                    <button class="action-btn play-circle" type="button" aria-label="Play ${esc(track.title)}" onclick="event.stopPropagation();S.playTrackFromPlaylist('${playlist.id}', ${index})">
+                      ${svgIcon('play')}
                     </button>
                   </div>
                 </div>`).join('')}
@@ -2113,23 +2158,23 @@
     if (status) {
       status.innerHTML = `
         <div class="import-summary">
-          <span>You have imported <strong>${importedPlaylists.length}</strong> playlist${importedPlaylists.length > 1 ? 's' : ''}.</span>
+          <span>You have imported <strong>${importedPlaylists.length}</strong> playlist${importedPlaylists.length > 1 ? 's' : ''}</span>
         </div>`;
     }
 
     wrap.innerHTML = `
       <div>
-        <h3 class="sec-label" style="margin-bottom: 12px;">My Imported Playlists</h3>
+        <h3 class="sec-label" style="margin-bottom: 12px;">My imported playlists</h3>
         <div class="dash-grid">
           ${importedPlaylists.map(playlist => `
             <article class="music-card" onclick="S.viewImportedPlaylist('${playlist.id}')">
-              <div class="music-card-icon"><i class="fas fa-file-import"></i></div>
+              <div class="music-card-icon">${svgIcon('import')}</div>
               <h3 class="music-card-title">${esc(playlist.title)}</h3>
-              <p class="music-card-meta">${playlist.tracks.length} tracks • ${esc(playlist.owner || 'Spotify')}</p>
+              <p class="music-card-meta">${playlist.tracks.length} tracks · ${esc(playlist.owner || 'Spotify')}</p>
               <div class="music-card-actions" onclick="event.stopPropagation();">
-                <button class="action-btn play-circle" type="button" onclick="S.playPlaylist('${playlist.id}')" title="Play playlist"><i class="fas fa-play"></i></button>
-                <button class="ghost-btn" type="button" onclick="S.startRenamePlaylist('${playlist.id}', 'imported')"><i class="fas fa-edit"></i> Rename</button>
-                <button class="danger-btn" type="button" onclick="S.deletePlaylist('${playlist.id}', 'imported')"><i class="fas fa-trash"></i></button>
+                <button class="action-btn play-circle" type="button" onclick="S.playPlaylist('${playlist.id}')" title="Play playlist" aria-label="Play ${esc(playlist.title)}">${svgIcon('play')}</button>
+                <button class="ghost-btn" type="button" onclick="S.startRenamePlaylist('${playlist.id}', 'imported')">${svgIcon('edit')}<span>Rename</span></button>
+                <button class="danger-btn" type="button" aria-label="Delete ${esc(playlist.title)}" onclick="S.deletePlaylist('${playlist.id}', 'imported')">${svgIcon('trash')}</button>
               </div>
               <div id="renameFormContainer-list-${playlist.id}" class="rename-inline-panel" style="display: none;" onclick="event.stopPropagation();">
                 <div class="rename-inline-row">
@@ -2195,7 +2240,7 @@
             <div class="album-card-art">
               <img src="${art}" alt="${esc(track.title)}" loading="lazy">
               <button class="album-card-play" type="button" aria-label="Play ${esc(track.title)}" onclick="event.stopPropagation();S.playTrack('${track.videoId}','${quoteJs(track.title)}','${quoteJs(track.artist)}','${quoteJs(art)}')">
-                <i class="fas fa-play"></i>
+                ${svgIcon('play')}
               </button>
             </div>
             <div class="album-card-title" title="${esc(track.title)}">${esc(track.title)}</div>
@@ -2215,7 +2260,7 @@
           <div class="track-item" onclick="S.playTrack('${song.videoId}','${quoteJs(song.title)}','${quoteJs(song.artist)}','${quoteJs(art)}')">
             <span class="track-num">${idx + 1}</span>
             <div class="track-thumb">
-              <img src="${art}" alt="${esc(song.title)}" loading="lazy">
+              <img src="${art}" alt="${esc(song.title)}" loading="lazy" onerror="S._thumbFallback(this)">
             </div>
             <div class="track-info">
               <div class="track-title">${esc(song.title)}</div>
@@ -2223,13 +2268,13 @@
             </div>
             <div class="track-actions">
               <button class="action-btn play-circle" type="button" aria-label="Play ${esc(song.title)}" onclick="event.stopPropagation();S.playTrack('${song.videoId}','${quoteJs(song.title)}','${quoteJs(song.artist)}','${quoteJs(art)}')">
-                <i class="fas fa-play"></i>
+                ${svgIcon('play')}
               </button>
               <button class="action-btn" type="button" aria-label="Queue ${esc(song.title)}" onclick="event.stopPropagation();S.addToQueue('${song.videoId}','${quoteJs(song.title)}','${quoteJs(song.artist)}','${quoteJs(art)}')">
-                <i class="fas fa-plus"></i>
+                ${svgIcon('plus')}
               </button>
               <button class="action-btn ${liked ? 'active' : ''}" type="button" aria-label="Like ${esc(song.title)}" onclick="event.stopPropagation();S.toggleLike('${song.videoId}','${quoteJs(song.title)}','${quoteJs(song.artist)}','${quoteJs(art)}')">
-                <i class="fas fa-heart"></i>
+                ${svgIcon('heart')}
               </button>
             </div>
           </div>
@@ -2247,7 +2292,7 @@
             <div class="home-playlist-tile-title">${esc(pl.title)}</div>
             <div class="home-playlist-tile-sub">
               <span>${esc(pl.description)}</span>
-              <i class="fas fa-play"></i>
+              ${svgIcon('play')}
             </div>
           </article>
         `;
@@ -2262,7 +2307,7 @@
           <div class="section-header">
             <h2 class="section-title">${esc(genre.title)}</h2>
             <button class="section-more" type="button" onclick="S.playGenreAll('${genre.id}')">
-              <span>Play All</span> <i class="fas fa-play"></i>
+              <span>Play all</span> ${svgIcon('play')}
             </button>
           </div>
           <div class="track-grid">
@@ -2271,9 +2316,9 @@
               return `
                 <article class="album-card" onclick="S.playTrack('${track.videoId}','${quoteJs(track.title)}','${quoteJs(track.artist)}','${quoteJs(art)}')">
                   <div class="album-card-art">
-                    <img src="${art}" alt="${esc(track.title)}" loading="lazy">
+                    <img src="${art}" alt="${esc(track.title)}" loading="lazy" onerror="S._thumbFallback(this)">
                     <button class="album-card-play" type="button" aria-label="Play ${esc(track.title)}" onclick="event.stopPropagation();S.playTrack('${track.videoId}','${quoteJs(track.title)}','${quoteJs(track.artist)}','${quoteJs(art)}')">
-                      <i class="fas fa-play"></i>
+                      ${svgIcon('play')}
                     </button>
                   </div>
                   <div class="album-card-title" title="${esc(track.title)}">${esc(track.title)}</div>
@@ -2295,21 +2340,26 @@
       if (st.recommendations && st.recommendations.length > 0) {
         recSection.style.display = 'block';
         if (recLabel && recTitle && st.recAnchor) {
-          recLabel.textContent = 'Tailored For You';
+          recLabel.textContent = 'Tailored for you';
           recTitle.textContent = `Based on "${esc(st.recAnchor)}"`;
         }
-        recGrid.innerHTML = st.recommendations.map(item => {
+        recGrid.innerHTML = st.recommendations.slice(0, 6).map(item => {
           const art = item.thumbnail || thumbUrl(item.id);
+          const artistName = (item.author || item.artist || '').trim();
+          const rawTitle = (item.title || '').trim();
+          const cleanTitle = artistName && rawTitle.toLowerCase().startsWith(artistName.toLowerCase() + ' - ')
+            ? rawTitle.slice(artistName.length + 3).trim()
+            : rawTitle;
           return `
-            <article class="album-card" onclick="S.playTrack('${item.id}','${quoteJs(item.title)}','${quoteJs(item.author || item.artist)}','${quoteJs(art)}')">
+            <article class="album-card" onclick="S.playTrack('${item.id}','${quoteJs(cleanTitle)}','${quoteJs(artistName)}','${quoteJs(art)}')">
               <div class="album-card-art">
-                <img src="${art}" alt="${esc(item.title)}" loading="lazy">
-                <button class="album-card-play" type="button" aria-label="Play ${esc(item.title)}" onclick="event.stopPropagation();S.playTrack('${item.id}','${quoteJs(item.title)}','${quoteJs(item.author || item.artist)}','${quoteJs(art)}')">
-                  <i class="fas fa-play"></i>
+                <img src="${art}" alt="${esc(cleanTitle)}" loading="lazy" onerror="S._thumbFallback(this)">
+                <button class="album-card-play" type="button" aria-label="Play ${esc(cleanTitle)}" onclick="event.stopPropagation();S.playTrack('${item.id}','${quoteJs(cleanTitle)}','${quoteJs(artistName)}','${quoteJs(art)}')">
+                  ${svgIcon('play')}
                 </button>
               </div>
-              <div class="album-card-title" title="${esc(item.title)}">${esc(item.title)}</div>
-              <div class="album-card-artist">${esc(item.author || item.artist || 'Curated track')}</div>
+              <div class="album-card-title" title="${esc(cleanTitle)}">${esc(cleanTitle)}</div>
+              <div class="album-card-artist">${esc(artistName || 'Curated track')}</div>
             </article>
           `;
         }).join('');
@@ -2342,15 +2392,15 @@
       <li class="track-item" onclick="S.quick('${quoteJs(song.title)}')">
         <span class="track-num">${idx + 1}</span>
         <div class="track-thumb">
-          <img src="${thumbUrl(song.videoId)}" alt="${esc(song.title)}" loading="lazy">
+          <img src="${thumbUrl(song.videoId)}" alt="${esc(song.title)}" loading="lazy" onerror="S._thumbFallback(this)">
         </div>
         <div class="track-info">
           <div class="track-title">${esc(song.title)}</div>
           <div class="track-artist">${esc(song.artist)}</div>
         </div>
         <div class="track-actions">
-          <button class="action-btn play-circle" type="button" onclick="event.stopPropagation();S.quick('${quoteJs(song.title)}')">
-            <i class="fas fa-play"></i>
+          <button class="action-btn play-circle" type="button" aria-label="Play ${esc(song.title)}" onclick="event.stopPropagation();S.quick('${quoteJs(song.title)}')">
+            ${svgIcon('play')}
           </button>
         </div>
       </li>`).join('');
@@ -2382,8 +2432,8 @@
     const c = document.getElementById('toasts'); if (!c) return;
     const t = document.createElement('div');
     t.className = `toast ${type}`;
-    const ic = type === 'err' ? 'circle-exclamation' : type === 'ok' ? 'circle-check' : 'circle-info';
-    t.innerHTML = `<i class="fas fa-${ic}"></i> ${esc(msg)}`;
+    const ic = type === 'err' ? 'alert' : type === 'ok' ? 'check' : 'info';
+    t.innerHTML = `${svgIcon(ic)}<span>${esc(msg)}</span>`;
     c.appendChild(t);
     setTimeout(() => { t.style.animation = 'tout .3s ease forwards'; setTimeout(() => t.remove(), 300); }, 3200);
   }
@@ -2412,13 +2462,12 @@
     const guestBtn = document.getElementById('guestBtn');
     const accountBtn = document.getElementById('accountBtn');
     // const themeBtn = document.getElementById('themeToggle');
-    const drawerBtn = document.getElementById('playlistDrawerBtn');
     const closeDrawerBtn = document.getElementById('closeDrawerBtn');
     const authShell = document.getElementById('authShell');
 
     st.user = getStoredUser();
     if (!st.user) {
-      window.location.href = 'login.html';
+      window.location.href = '/login';
       return;
     }
 
@@ -2491,7 +2540,6 @@
     }
     if (accountBtn) accountBtn.addEventListener('click', () => S.openAccount());
     // if (themeBtn) themeBtn.addEventListener('click', () => S.toggleTheme());
-    if (drawerBtn) drawerBtn.addEventListener('click', () => S.togglePlaylistDrawer());
     if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', () => S.closePlaylistDrawer());
 
     // Mobile Sidebar Drawer Toggle listeners
@@ -2554,10 +2602,9 @@
       updQueue();
       updFPQueue();
       loadLyrics(st.track);
-      const savedTime = parseFloat(localStorage.getItem('sumic_time') || '0');
       const fc = document.getElementById('fpCur'), nc = document.getElementById('npCur');
-      if (fc) fc.textContent = fmt(savedTime);
-      if (nc) nc.textContent = fmt(savedTime);
+      if (fc) fc.textContent = '0:00';
+      if (nc) nc.textContent = '0:00';
     }
     const volRng = document.getElementById('volRange');
     if (volRng) {
@@ -2568,6 +2615,7 @@
 
     updateAccountUI();
     // applyTheme();
+    renderLyrics();
     renderPlaylistDrawer();
     const autoBtn = document.getElementById('autoplayToggleBtn');
     if (autoBtn) autoBtn.classList.toggle('active', st.autoplay);

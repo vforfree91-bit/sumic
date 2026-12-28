@@ -18,10 +18,10 @@ import { initGhostFibers } from './ghost-fibers.js';
       intro: true,
       mouseInteraction: true,
       pulseOnClick: true,
-      glow: 0.55,
-      brightness: 0.72,
-      vignette: 0.45,
-      grain: 0.05
+      glow: 0.42,
+      brightness: 0.56,
+      vignette: 0.5,
+      grain: 0.045
     });
   }
 
@@ -39,16 +39,34 @@ import { initGhostFibers } from './ghost-fibers.js';
 
   const loginForm = document.getElementById('loginForm');
   const guestBtn = document.getElementById('guestBtn');
+  const loginError = document.getElementById('loginError');
+  const continueWebBtn = document.getElementById('continueWebBtn');
+
+  if (continueWebBtn) {
+    continueWebBtn.addEventListener('click', () => {
+      const el = document.getElementById('userName');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.focus({ preventScroll: true });
+      }
+    });
+  }
 
   if (loginForm) {
     loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('userName')?.value?.trim();
-      const email = document.getElementById('userEmail')?.value?.trim();
+      const nameInput = document.getElementById('userName');
+      const emailInput = document.getElementById('userEmail');
+      const name = nameInput?.value?.trim();
+      const email = emailInput?.value?.trim();
       if (!name && !email) {
-        alert('Add your name or email to continue');
+        if (loginError) {
+          loginError.textContent = 'Enter a name or email, or continue as a guest.';
+        }
+        nameInput?.focus();
         return;
       }
+      if (loginError) loginError.textContent = '';
       setUser({ name: name || 'Guest', email: email || '', guest: !email });
     });
   }
@@ -59,11 +77,52 @@ import { initGhostFibers } from './ghost-fibers.js';
     });
   }
 
-  // Cycling label below SUMIC: Tracks -> Playlists -> Music
+  function initPromoVideoControl() {
+    const video = document.getElementById('promoVideo');
+    const toggleBtn = document.getElementById('promoPlayToggle');
+    const pauseIcon = document.getElementById('promoToggleIconPause');
+    const playIcon = document.getElementById('promoToggleIconPlay');
+    const toggleLabel = document.getElementById('promoToggleLabel');
+    if (!video || !toggleBtn) return;
+
+    const syncToggleUi = (isPaused) => {
+      toggleBtn.setAttribute('aria-pressed', String(isPaused));
+      toggleBtn.setAttribute('aria-label', isPaused ? 'Play promo video' : 'Pause promo video');
+      if (pauseIcon) {
+        if (isPaused) pauseIcon.setAttribute('hidden', '');
+        else pauseIcon.removeAttribute('hidden');
+      }
+      if (playIcon) {
+        if (isPaused) playIcon.removeAttribute('hidden');
+        else playIcon.setAttribute('hidden', '');
+      }
+      if (toggleLabel) toggleLabel.textContent = isPaused ? 'Play' : 'Pause';
+    };
+
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      video.pause();
+      syncToggleUi(true);
+    }
+
+    video.addEventListener('play', () => syncToggleUi(false));
+    video.addEventListener('pause', () => syncToggleUi(true));
+
+    toggleBtn.addEventListener('click', () => {
+      if (video.paused) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }
+
+  // Cycling label below Sumic: Tracks -> Playlists -> Synced lyrics
   function initBrandCycle() {
     const el = document.getElementById('heroBrandCycle');
     if (!el) return;
-    const words = ['Tracks', 'Playlists', 'Music'];
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const words = ['Tracks', 'Playlists', 'Synced lyrics'];
     let idx = 0;
 
     setInterval(() => {
@@ -72,8 +131,8 @@ import { initGhostFibers } from './ghost-fibers.js';
         idx = (idx + 1) % words.length;
         el.textContent = words[idx];
         el.classList.remove('switching');
-      }, 220);
-    }, 2200);
+      }, 180);
+    }, 2400);
   }
 
   function applyDownloadUrl(url, tag) {
@@ -117,8 +176,9 @@ import { initGhostFibers } from './ghost-fibers.js';
       }
 
       const descEl = document.getElementById('ghRepoDesc');
-      if (descEl && data.description) {
-        descEl.textContent = data.description;
+      const cleanedDesc = (data.description || '').trim();
+      if (descEl && cleanedDesc.length > 20) {
+        descEl.textContent = cleanedDesc;
       }
     } catch {
       // Keep fallback GitHub card values
@@ -137,6 +197,7 @@ import { initGhostFibers } from './ghost-fibers.js';
     });
   });
 
+  initPromoVideoControl();
   initBrandCycle();
   fetchLatestApk();
   fetchGitHubRepoInfo();

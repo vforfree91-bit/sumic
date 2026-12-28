@@ -2,188 +2,302 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Sumic — Music, Redefined</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sumic — Quiet Listening for Android and Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="logo_app_icon.svg">
-  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="auth-shell" id="authShell">
     <div class="ghost-fibers-bg" id="ghostFibersBg"></div>
+
     <header class="landing-nav">
-      <span class="landing-nav-meta">Web &amp; Android Audio Player</span>
+      <span class="landing-nav-meta">Android &amp; web player</span>
+
       <div class="landing-nav-actions">
         <a class="landing-nav-link" href="https://github.com/saurabh222007/sumic" target="_blank" rel="noopener">
-          <i class="fab fa-github"></i>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+          </svg>
           <span>GitHub</span>
         </a>
         <a id="navGetAppBtn" class="landing-nav-cta" href="https://github.com/saurabh222007/sumic/releases/latest" target="_blank" rel="noopener">
-          <i class="fas fa-download"></i>
-          <span>Get App</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Get app</span>
         </a>
       </div>
     </header>
 
-    <main class="landing-grid">
-      <!-- Left: Hero & Brand Showcase -->
-      <section class="landing-hero">
-        <div class="hero-brand-lockup">
-          <svg class="hero-brand-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M 30.909,30.909 A 27,27 0 0,1 69.091,30.909" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
-            <path d="M 76.080,43.012 A 27,27 0 0,1 56.988,76.080" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
-            <path d="M 43.012,76.080 A 27,27 0 0,1 23.920,43.012" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
-          </svg>
-          <div class="hero-brand-text">
-            <span class="hero-brand-wordmark">SUMIC</span>
-            <span class="hero-brand-cycle" id="heroBrandCycle">Tracks</span>
+    <main class="landing-main">
+      <!-- Band 1: Asymmetric Split Hero -->
+      <section class="landing-hero-split" aria-label="Sumic overview">
+        <div class="landing-hero">
+          <div class="hero-brand-lockup">
+            <svg class="hero-brand-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path class="hero-arc hero-arc-1" d="M 30.909,30.909 A 27,27 0 0,1 69.091,30.909" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
+              <path class="hero-arc hero-arc-2" d="M 76.080,43.012 A 27,27 0 0,1 56.988,76.080" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
+              <path class="hero-arc hero-arc-3" d="M 43.012,76.080 A 27,27 0 0,1 23.920,43.012" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
+            </svg>
+            <div class="hero-brand-text">
+              <span class="hero-brand-wordmark">Sumic</span>
+              <span class="hero-brand-cycle" id="heroBrandCycle">Tracks</span>
+            </div>
           </div>
-        </div>
 
-        <div class="hero-divider"></div>
+          <h1 class="landing-title">Music without the noise</h1>
+          <p class="landing-desc">
+            Ad-free listening across Android and web. Play offline downloads on Android, follow synced full-screen lyrics, switch into 8D or Lo-Fi modes, and bring Spotify playlists up to 200 songs.
+          </p>
 
-        <h1 class="landing-title">Music, redefined for quiet focus.</h1>
-        <p class="landing-desc">
-          Search any track, stream instantly, follow synced lyrics, and import your Spotify playlists — all in one clean monochrome space with zero ads.
-        </p>
+          <div class="landing-hero-actions">
+            <a id="apkDownloadBtn" class="landing-getapp-btn" href="https://github.com/saurabh222007/sumic/releases/latest" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 16V10a7 7 0 0 1 14 0v6" />
+                <line x1="8" y1="5" x2="6" y2="2" />
+                <line x1="16" y1="5" x2="18" y2="2" />
+                <circle cx="9.5" cy="9.5" r="0.8" fill="currentColor" stroke="none" />
+                <circle cx="14.5" cy="9.5" r="0.8" fill="currentColor" stroke="none" />
+                <path d="M5 16h14v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3z" />
+              </svg>
+              <span>Get Android app</span>
+              <span class="landing-version-tag" id="apkVersionTag">Latest</span>
+            </a>
 
-        <div class="landing-hero-actions">
-          <a id="apkDownloadBtn" class="landing-getapp-btn" href="https://github.com/saurabh222007/sumic/releases/latest" target="_blank" rel="noopener">
-            <i class="fab fa-android"></i>
-            <span>Get Android App</span>
-            <span class="landing-version-tag" id="apkVersionTag">Latest Build</span>
+            <button class="landing-guest-link" id="continueWebBtn" type="button">
+              <span>Continue on web</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </div>
+
+          <a class="github-repo-card" href="https://github.com/saurabh222007/sumic" target="_blank" rel="noopener">
+            <div class="github-repo-top">
+              <div class="github-repo-id">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                </svg>
+                <span>saurabh222007/sumic</span>
+              </div>
+              <div class="github-repo-stars" id="ghStarsBadge">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                <span id="ghStarCount">--</span>
+              </div>
+            </div>
+            <p class="github-repo-desc" id="ghRepoDesc">
+              Free, open-source music streaming app built for quiet listening across Android and Web.
+            </p>
           </a>
-          <button class="landing-guest-link" type="button" onclick="document.getElementById('userName').focus()">
-            Continue on web <i class="fas fa-arrow-right"></i>
-          </button>
         </div>
 
-        <!-- GitHub Repo Card -->
-        <a class="github-repo-card" href="https://github.com/saurabh222007/sumic" target="_blank" rel="noopener">
-          <div class="github-repo-top">
-            <div class="github-repo-id">
-              <i class="fab fa-github"></i>
-              <span>saurabh222007/sumic</span>
-            </div>
-            <div class="github-repo-stars" id="ghStarsBadge">
-              <i class="fas fa-star"></i>
-              <span id="ghStarCount">--</span>
-            </div>
-          </div>
-          <p class="github-repo-desc" id="ghRepoDesc">
-            Open-source music streaming app built for clean listening across Android and Web.
-          </p>
-        </a>
-
-        <div class="landing-features">
-          <div class="landing-feature-item">
-            <i class="fas fa-bolt"></i>
-            <div>
-              <strong>Instant Search</strong>
-              <span>Play any song in seconds</span>
-            </div>
-          </div>
-          <div class="landing-feature-item">
-            <i class="fas fa-align-left"></i>
-            <div>
-              <strong>Synced Lyrics</strong>
-              <span>Real-time line-by-line follow</span>
-            </div>
-          </div>
-          <div class="landing-feature-item">
-            <i class="fas fa-file-import"></i>
-            <div>
-              <strong>Playlist Import</strong>
-              <span>Bring Spotify &amp; YouTube lists</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Center: Monochrome Product Showcase (visible on wide screens) -->
-      <section class="landing-showcase" aria-label="Sumic Player Preview">
-        <div class="showcase-window">
-          <div class="showcase-topbar">
-            <div class="showcase-dots">
-              <span></span><span></span><span></span>
-            </div>
-            <span class="showcase-label">Now Playing</span>
-            <span class="showcase-badge">Lossless UI</span>
-          </div>
-
-          <div class="showcase-now">
-            <div class="showcase-art">
-              <img src="https://img.youtube.com/vi/4NRXx6U8ABQ/mqdefault.jpg" alt="Blinding Lights" loading="lazy">
-            </div>
-            <div class="showcase-now-meta">
-              <div class="showcase-track-title">Blinding Lights</div>
-              <div class="showcase-track-artist">The Weeknd • After Hours</div>
-              <div class="showcase-progress">
-                <div class="showcase-progress-fill"></div>
+        <!-- Hero Visual: Cinetic Promo Film -->
+        <div class="hero-visual">
+          <div class="promo-frame" id="promoFrame">
+            <div class="promo-frame-bar">
+              <div class="promo-frame-id">
+                <svg class="icon" viewBox="0 0 100 100" aria-hidden="true">
+                  <path d="M 30.909,30.909 A 27,27 0 0,1 69.091,30.909" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" />
+                  <path d="M 76.080,43.012 A 27,27 0 0,1 56.988,76.080" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" />
+                  <path d="M 43.012,76.080 A 27,27 0 0,1 23.920,43.012" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" />
+                </svg>
+                <span class="sumic-lockup">Sumic<span class="sumic-helper">Film</span></span>
               </div>
-              <div class="showcase-time">
-                <span>1:24</span>
-                <span>3:20</span>
-              </div>
+              <button class="promo-toggle-btn" id="promoPlayToggle" type="button" aria-label="Pause promo video" aria-pressed="false">
+                <svg class="icon" id="promoToggleIconPause" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="6" y="4" width="4" height="16" rx="1" />
+                  <rect x="14" y="4" width="4" height="16" rx="1" />
+                </svg>
+                <svg class="icon" id="promoToggleIconPlay" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+                <span id="promoToggleLabel">Pause</span>
+              </button>
             </div>
-          </div>
 
-          <div class="showcase-lyric-box">
-            <span class="showcase-lyric-dim">I've been tryna call</span>
-            <span class="showcase-lyric-active">I've been on my own for long enough</span>
-            <span class="showcase-lyric-dim">Maybe you can show me how to love</span>
-          </div>
-
-          <div class="showcase-queue">
-            <div class="showcase-queue-hd">Up Next</div>
-            <div class="showcase-queue-item">
-              <img src="https://img.youtube.com/vi/TUVcZfQe-Kw/mqdefault.jpg" alt="Levitating" loading="lazy">
-              <div class="showcase-q-info">
-                <strong>Levitating</strong>
-                <span>Dua Lipa</span>
+            <div class="promo-video-wrap">
+              <div class="promo-video-fallback" aria-hidden="true">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 30.909,30.909 A 27,27 0 0,1 69.091,30.909" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" />
+                  <path d="M 76.080,43.012 A 27,27 0 0,1 56.988,76.080" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" />
+                  <path d="M 43.012,76.080 A 27,27 0 0,1 23.920,43.012" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" />
+                </svg>
+                <span>Sumic player preview</span>
               </div>
-              <span class="showcase-q-dur">3:23</span>
+              <video
+                id="promoVideo"
+                class="promo-video"
+                src="assets/sumic-promo.mp4"
+                poster="assets/sumic-promo-poster.jpg"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="Sumic Android and web player feature showcase"
+              ></video>
             </div>
-            <div class="showcase-queue-item">
-              <img src="https://img.youtube.com/vi/mRD0-GxqHVo/mqdefault.jpg" alt="Heat Waves" loading="lazy">
-              <div class="showcase-q-info">
-                <strong>Heat Waves</strong>
-                <span>Glass Animals</span>
-              </div>
-              <span class="showcase-q-dur">3:58</span>
+
+            <div class="promo-fiber-strip" aria-hidden="true">
+              <svg class="fiber-wave-svg" viewBox="0 0 240 28" preserveAspectRatio="none">
+                <path class="fiber-path fiber-path-1" d="M 0,14 C 40,2 80,26 120,14 C 160,2 200,26 240,14" />
+                <path class="fiber-path fiber-path-2" d="M 0,17 C 48,27 92,3 140,16 C 184,26 212,6 240,16" />
+              </svg>
+              <span class="promo-fiber-caption">
+                SumicFiber &middot; Album-tuned ribbons &amp; gentle Sumic Canvas
+              </span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Right: Clean Login Card -->
-      <section class="landing-login-wrap">
-        <div class="auth-card">
-          <h2 class="auth-heading">Enter the room</h2>
-          <p class="auth-sub">Sign in with your name or continue as a guest.</p>
+      <!-- Band 2: Capabilities + Web Player Entry -->
+      <section class="landing-workspace-band" aria-label="Features and web sign in">
+        <div class="capabilities-section">
+          <div class="section-intro">
+            <span class="section-kicker">What is inside</span>
+            <h2 class="section-heading-lg">Built for distraction-free listening</h2>
+            <p class="section-subcopy">
+              Every control stays out of the way until you need it, from spatial audio modes on Android to instant playlists in the browser.
+            </p>
+          </div>
 
-          <form class="auth-form" id="loginForm">
-            <div class="auth-field">
-              <label for="userName">Name</label>
-              <input id="userName" name="name" type="text" placeholder="Your name" autocomplete="name">
-            </div>
-            <div class="auth-field">
-              <label for="userEmail">Email <span class="auth-optional">(optional)</span></label>
-              <input id="userEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email">
-            </div>
-            <div class="auth-actions">
-              <button class="auth-btn primary" type="submit">Enter Sumic</button>
-              <button class="auth-btn secondary" id="guestBtn" type="button">Continue as guest</button>
-            </div>
-          </form>
+          <div class="capabilities-grid">
+            <article class="capability-card">
+              <div class="capability-visual" aria-hidden="true">
+                <!-- 8D Surround custom SVG inspired by SumicCustomIcons.kt -->
+                <svg class="capability-svg" viewBox="0 0 100 100">
+                  <path d="M 28,26 A 32,32 0 0,1 72,26" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" opacity="0.55" />
+                  <path d="M 35,34 A 22,22 0 0,1 65,34" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" opacity="0.82" />
+                  <circle cx="50" cy="48" r="10.5" fill="currentColor" />
+                  <path d="M 33,84 L 33,70 C 33,62 40,58 50,58 C 60,58 67,62 67,70 L 67,84 Q 50,89 33,84 Z" fill="currentColor" />
+                  <path d="M 24,52 Q 18,62 24,72" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+                  <path d="M 76,52 Q 82,62 76,72" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="capability-title">8D Surround &amp; Lo-Fi modes</h3>
+                <p class="capability-desc">
+                  Switch on spatial 8D surround or Lo-Fi (Slowed + Reverb) with one tap while a song plays, alongside equalizer, crossfade, and gapless playback.
+                </p>
+              </div>
+            </article>
 
-          <p class="auth-legal">
-            By continuing, you agree to our <a href="/terms.html">Terms of Service</a> and <a href="/privacy.html">Privacy Policy</a>.
-          </p>
+            <article class="capability-card">
+              <div class="capability-visual" aria-hidden="true">
+                <!-- Sumic Together custom SVG inspired by SumicCustomIcons.kt -->
+                <svg class="capability-svg" viewBox="0 0 100 100">
+                  <circle cx="20" cy="44" r="7.5" fill="currentColor" opacity="0.4" />
+                  <path d="M 10,76 L 10,61 C 10,55 15,52 20,52 C 25,52 30,55 30,61 L 30,76 Z" fill="currentColor" opacity="0.4" />
+                  <circle cx="80" cy="44" r="7.5" fill="currentColor" opacity="0.4" />
+                  <path d="M 70,76 L 70,61 C 70,55 75,52 80,52 C 85,52 90,55 90,61 L 90,76 Z" fill="currentColor" opacity="0.4" />
+                  <circle cx="34" cy="36" r="8.5" fill="currentColor" opacity="0.7" />
+                  <path d="M 22,80 L 22,55 C 22,48 28,45 34,45 C 40,45 46,48 46,55 L 46,80 Z" fill="currentColor" opacity="0.7" />
+                  <circle cx="66" cy="36" r="8.5" fill="currentColor" opacity="0.7" />
+                  <path d="M 54,80 L 54,55 C 54,48 60,45 66,45 C 72,45 78,48 78,55 L 78,80 Z" fill="currentColor" opacity="0.7" />
+                  <circle cx="50" cy="26" r="10.5" fill="currentColor" />
+                  <path d="M 34,84 L 34,50 C 34,42 41,38 50,38 C 59,38 66,42 66,50 L 66,84 Q 50,90 34,84 Z" fill="currentColor" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="capability-title"><span class="sumic-lockup">Sumic<span class="sumic-helper">Together</span></span></h3>
+                <p class="capability-desc">
+                  Listen in sync with friends across connected devices so everyone hears the same moment together.
+                </p>
+              </div>
+            </article>
+
+            <article class="capability-card">
+              <div class="capability-visual" aria-hidden="true">
+                <!-- Synced Lyrics & Share Cards SVG -->
+                <svg class="capability-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="6" x2="14" y2="6" opacity="0.45" />
+                  <line x1="4" y1="11" x2="20" y2="11" />
+                  <line x1="4" y1="16" x2="16" y2="16" opacity="0.45" />
+                  <rect x="15" y="14" width="6" height="6" rx="1.5" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="capability-title">Synced lyrics &amp; share cards</h3>
+                <p class="capability-desc">
+                  Follow full-screen synced lyrics line by line with custom text sizing and export shareable lyric cards from your favorite verses.
+                </p>
+              </div>
+            </article>
+
+            <article class="capability-card">
+              <div class="capability-visual" aria-hidden="true">
+                <!-- Playlist Import SVG -->
+                <svg class="capability-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <path d="M12 18v-6" />
+                  <polyline points="9 15 12 18 15 15" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="capability-title">200-song playlist import</h3>
+                <p class="capability-desc">
+                  Bring playlists from Spotify (up to 200 songs per playlist), YouTube Music, or .m3u and .csv files straight into your library.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="capability-meta-strip">
+            <span class="capability-meta-item">Ad-free playback</span>
+            <span class="capability-meta-item">Offline downloads on Android</span>
+            <span class="capability-meta-item">Stats, History &amp; Library</span>
+            <span class="capability-meta-item">Lo-Fi Slowed + Reverb</span>
+          </div>
         </div>
+
+        <section class="landing-login-wrap" id="loginSection">
+          <div class="auth-card" id="loginCard">
+            <h2 class="auth-heading">Open web player</h2>
+            <p class="auth-sub">Save your library locally in this browser or start as a guest.</p>
+
+            <form class="auth-form" id="loginForm" novalidate>
+              <div class="auth-field">
+                <label for="userName">Name</label>
+                <input id="userName" name="name" type="text" placeholder="Your name" autocomplete="name">
+              </div>
+              <div class="auth-field">
+                <label for="userEmail">Email <span class="auth-optional">(optional)</span></label>
+                <input id="userEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+              </div>
+              <p class="auth-error" id="loginError" role="alert"></p>
+              <div class="auth-actions">
+                <button class="auth-btn primary" type="submit">Enter Sumic</button>
+                <button class="auth-btn secondary" id="guestBtn" type="button">Continue as guest</button>
+              </div>
+            </form>
+
+            <p class="auth-legal">
+              By continuing, you agree to the <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>.
+            </p>
+          </div>
+        </section>
       </section>
     </main>
+
+    <footer class="landing-footer">
+      <span>Sumic &middot; Free &amp; open-source music player</span>
+      <div class="landing-footer-links">
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="https://github.com/saurabh222007/sumic" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
   </div>
 
   <script type="module" src="login.js"></script>
