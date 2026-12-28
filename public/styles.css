@@ -383,13 +383,16 @@ img {
 .ghost-fibers-bg,
 .ghost-fibers-bg.ghost-fibers-container {
   position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100lvh;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  opacity: 0.72;
+  opacity: 1;
 }
 
 .ghost-fibers-canvas {
@@ -666,7 +669,8 @@ img {
 .landing-desc {
   font-size: clamp(15px, 1.25vw, 16.5px);
   line-height: 1.65;
-  color: var(--text-secondary);
+  color: rgba(244, 244, 245, 0.84);
+  text-shadow: 0 1px 12px rgba(9, 9, 11, 0.8);
   max-width: 36rem;
   margin-bottom: 32px;
 }
@@ -868,11 +872,11 @@ img {
   background: transparent;
 }
 
-/* Band 2: Workspace Entry (Sign-in + Capabilities) */
+/* Band 2: Full-width Features */
 .landing-workspace-band {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 400px);
-  gap: clamp(28px, 4vw, 48px);
+  grid-template-columns: 1fr;
+  gap: 32px;
   align-items: start;
   padding-top: 40px;
   border-top: 1px solid var(--border-subtle);
@@ -914,8 +918,8 @@ img {
 
 .capabilities-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .capability-card {
@@ -1263,6 +1267,10 @@ img {
   .landing-workspace-band {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+
+  .capabilities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .landing-login-wrap {

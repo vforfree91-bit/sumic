@@ -14,13 +14,15 @@ import { initGhostFibers } from './ghost-fibers.js';
       threads: 72,
       fiberStyle: 'dots',
       depthOfField: 0.85,
+      scale: 1.32,
+      spread: 1.38,
       hoverEffect: 'focus',
       intro: true,
       mouseInteraction: true,
       pulseOnClick: true,
-      glow: 0.42,
-      brightness: 0.52,
-      vignette: 0.55,
+      glow: 0.68,
+      brightness: 0.85,
+      vignette: 0,
       grain: 0.04
     });
   }
@@ -37,9 +39,6 @@ import { initGhostFibers } from './ghost-fibers.js';
     }, 180);
   }
 
-  const loginForm = document.getElementById('loginForm');
-  const guestBtn = document.getElementById('guestBtn');
-  const loginError = document.getElementById('loginError');
   const tryWebBtn = document.getElementById('tryWebBtn');
 
   if (tryWebBtn) {
@@ -56,31 +55,6 @@ import { initGhostFibers } from './ghost-fibers.js';
       } else {
         setUser({ name: 'Guest', email: '', guest: true });
       }
-    });
-  }
-
-  if (loginForm) {
-    loginForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nameInput = document.getElementById('userName');
-      const emailInput = document.getElementById('userEmail');
-      const name = nameInput?.value?.trim();
-      const email = emailInput?.value?.trim();
-      if (!name && !email) {
-        if (loginError) {
-          loginError.textContent = 'Enter a name or email, or continue as a guest.';
-        }
-        nameInput?.focus();
-        return;
-      }
-      if (loginError) loginError.textContent = '';
-      setUser({ name: name || 'Guest', email: email || '', guest: !email });
-    });
-  }
-
-  if (guestBtn) {
-    guestBtn.addEventListener('click', () => {
-      setUser({ name: 'Guest', email: '', guest: true });
     });
   }
 
