@@ -29,6 +29,8 @@ import { initGhostFibers } from './ghost-fibers.js';
 
   const REPO_API_BASE = 'https://api.github.com/repos/saurabh222007/sumic';
   const FALLBACK_RELEASE_URL = 'https://github.com/saurabh222007/sumic/releases/latest';
+  // Paste deployed Cloudflare Worker URL from e:\music\sumic-stats-worker (e.g. https://sumic-stats.<you>.workers.dev)
+  const STATS_BASE_URL = 'https://sumic-stats.vforfree91.workers.dev';
   let latestDownloadUrl = FALLBACK_RELEASE_URL;
 
   function setUser(user) {
@@ -153,8 +155,48 @@ import { initGhostFibers } from './ghost-fibers.js';
     });
   }
 
+  async function fetchInstallStats() {
+    const installsEl = document.getElementById('realInstallsCount');
+    const downloadsEl = document.getElementById('totalDownloadsCount');
+    const base = STATS_BASE_URL.trim().replace(/\/$/, '');
+
+    if (base) {
+      try {
+        const res = await fetch(`${base}/stats`);
+        if (res.ok) {
+          const data = await res.json();
+          if (installsEl && typeof data.installs === 'number') {
+            installsEl.textContent = data.installs.toLocaleString();
+          }
+          if (downloadsEl && typeof data.downloads === 'number') {
+            downloadsEl.textContent = data.downloads.toLocaleString();
+            return;
+          }
+        }
+      } catch {
+        // Fall through to GitHub downloads fallback
+      }
+    }
+
+    try {
+      const res = await fetch(`${REPO_API_BASE}/releases`);
+      if (!res.ok) return;
+      const releases = await res.json();
+      if (!Array.isArray(releases)) return;
+      const total = releases.reduce((sum, r) => (
+        sum + (r.assets || []).reduce((s, a) => (
+          a?.name?.endsWith('.apk') ? s + Number(a.download_count || 0) : s
+        ), 0)
+      ), 0);
+      if (downloadsEl) downloadsEl.textContent = total.toLocaleString();
+    } catch {
+      // Keep fallback placeholders
+    }
+  }
+
   initPromoVideoControl();
   initBrandCycle();
   fetchLatestApk();
   fetchGitHubRepoInfo();
+  fetchInstallStats();
 })();
