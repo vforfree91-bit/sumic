@@ -86,42 +86,10 @@ import { initGhostFibers } from './ghost-fibers.js';
 
   function initPromoVideoControl() {
     const video = document.getElementById('promoVideo');
-    const toggleBtn = document.getElementById('promoPlayToggle');
-    const pauseIcon = document.getElementById('promoToggleIconPause');
-    const playIcon = document.getElementById('promoToggleIconPlay');
-    const toggleLabel = document.getElementById('promoToggleLabel');
-    if (!video || !toggleBtn) return;
-
-    const syncToggleUi = (isPaused) => {
-      toggleBtn.setAttribute('aria-pressed', String(isPaused));
-      toggleBtn.setAttribute('aria-label', isPaused ? 'Play promo video' : 'Pause promo video');
-      if (pauseIcon) {
-        if (isPaused) pauseIcon.setAttribute('hidden', '');
-        else pauseIcon.removeAttribute('hidden');
-      }
-      if (playIcon) {
-        if (isPaused) playIcon.removeAttribute('hidden');
-        else playIcon.setAttribute('hidden', '');
-      }
-      if (toggleLabel) toggleLabel.textContent = isPaused ? 'Play' : 'Pause';
-    };
-
-    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
+    if (!video) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       video.pause();
-      syncToggleUi(true);
     }
-
-    video.addEventListener('play', () => syncToggleUi(false));
-    video.addEventListener('pause', () => syncToggleUi(true));
-
-    toggleBtn.addEventListener('click', () => {
-      if (video.paused) {
-        video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
-    });
   }
 
   // Exact Android RotatingText handwriting write-on reveal next to Sumic's "c"

@@ -421,6 +421,10 @@ img {
   flex-shrink: 0;
 }
 
+.landing-nav-minimal {
+  justify-content: flex-end;
+}
+
 .landing-brand-link {
   display: inline-flex;
   align-items: center;
@@ -816,96 +820,42 @@ img {
   color: var(--text-muted);
 }
 
-/* Hero Visual: Cinetic Promo Film Showcase */
+/* Hero Visual: Frameless Feathered Promo Video */
 .hero-visual {
   width: 100%;
   animation: fadePane 420ms var(--ease-out) 60ms both;
 }
 
-.promo-frame {
+.promo-frame,
+.promo-frame-bare {
   width: 100%;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
 }
 
-.promo-frame-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 4px 8px;
-}
-
-.promo-frame-id {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-
-.promo-toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 10px;
-  border-radius: var(--r-sm);
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 500;
-  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out);
-}
-
-.promo-toggle-btn:hover {
-  background: var(--bg-hover);
-  color: var(--text-primary);
-  border-color: var(--border-strong);
-}
-
-.promo-video-wrap {
+.promo-video-wrap,
+.promo-video-feathered {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: var(--r-md);
+  border-radius: 0;
   overflow: hidden;
-  background: var(--bg-primary);
-  border: 1px solid var(--border-subtle);
+  background: transparent;
+  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.promo-video-fallback {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  color: var(--text-ghost);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.promo-video-fallback svg {
-  width: 44px;
-  height: 44px;
-  opacity: 0.35;
-}
-
-.promo-video-fallback span {
-  font-size: 12.5px;
-  color: var(--text-muted);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 11%, #000 89%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 11%, #000 89%, transparent 100%);
+  mask-composite: intersect;
 }
 
 .promo-video {
@@ -915,47 +865,7 @@ img {
   height: 100%;
   display: block;
   object-fit: cover;
-}
-
-.promo-fiber-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 4px 8px;
-}
-
-.fiber-wave-svg {
-  width: 132px;
-  height: 24px;
-  flex-shrink: 0;
-}
-
-.fiber-path {
-  fill: none;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-}
-
-.fiber-path-1 {
-  stroke: rgba(244, 244, 245, 0.55);
-  stroke-dasharray: 260;
-  stroke-dashoffset: 0;
-  transition: stroke 180ms var(--ease-out);
-}
-
-.fiber-path-2 {
-  stroke: rgba(161, 161, 170, 0.35);
-}
-
-.promo-frame:hover .fiber-path-1 {
-  stroke: rgba(255, 255, 255, 0.85);
-}
-
-.promo-fiber-caption {
-  font-size: 12.5px;
-  color: var(--text-muted);
-  text-align: right;
+  background: transparent;
 }
 
 /* Band 2: Workspace Entry (Sign-in + Capabilities) */
@@ -1455,16 +1365,6 @@ img {
   .github-inline-link {
     width: 100%;
     justify-content: center;
-  }
-
-  .promo-fiber-strip {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  .promo-fiber-caption {
-    text-align: left;
   }
 
   .capabilities-grid {

@@ -14,16 +14,7 @@
   <div class="auth-shell" id="authShell">
     <div class="ghost-fibers-bg" id="ghostFibersBg"></div>
 
-    <header class="landing-nav">
-      <a class="landing-brand-link" href="/login" aria-label="Sumic Home">
-        <svg class="landing-brand-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M 30.909,30.909 A 27,27 0 0,1 69.091,30.909" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
-          <path d="M 76.080,43.012 A 27,27 0 0,1 56.988,76.080" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
-          <path d="M 43.012,76.080 A 27,27 0 0,1 23.920,43.012" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
-        </svg>
-        <span class="landing-brand-name">Sumic</span>
-      </a>
-
+    <header class="landing-nav landing-nav-minimal">
       <div class="landing-nav-actions">
         <a class="landing-nav-link" href="https://github.com/saurabh222007/sumic" target="_blank" rel="noopener">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -86,39 +77,10 @@
           </div>
         </div>
 
-        <!-- Hero Visual: Cinetic Promo Film -->
+        <!-- Hero Visual: Frameless Feathered Cinetic Promo Video -->
         <div class="hero-visual">
-          <div class="promo-frame" id="promoFrame">
-            <div class="promo-frame-bar">
-              <div class="promo-frame-id">
-                <svg class="icon" viewBox="0 0 100 100" aria-hidden="true">
-                  <path d="M 30.909,30.909 A 27,27 0 0,1 69.091,30.909" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" />
-                  <path d="M 76.080,43.012 A 27,27 0 0,1 56.988,76.080" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" />
-                  <path d="M 43.012,76.080 A 27,27 0 0,1 23.920,43.012" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" />
-                </svg>
-                <span class="sumic-lockup">Sumic<span class="sumic-helper">Film</span></span>
-              </div>
-              <button class="promo-toggle-btn" id="promoPlayToggle" type="button" aria-label="Pause promo video" aria-pressed="false">
-                <svg class="icon" id="promoToggleIconPause" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="6" y="4" width="4" height="16" rx="1" />
-                  <rect x="14" y="4" width="4" height="16" rx="1" />
-                </svg>
-                <svg class="icon" id="promoToggleIconPlay" viewBox="0 0 24 24" aria-hidden="true" hidden>
-                  <polygon points="6 4 20 12 6 20 6 4" />
-                </svg>
-                <span id="promoToggleLabel">Pause</span>
-              </button>
-            </div>
-
-            <div class="promo-video-wrap">
-              <div class="promo-video-fallback" aria-hidden="true">
-                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M 30.909,30.909 A 27,27 0 0,1 69.091,30.909" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" />
-                  <path d="M 76.080,43.012 A 27,27 0 0,1 56.988,76.080" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" />
-                  <path d="M 43.012,76.080 A 27,27 0 0,1 23.920,43.012" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" />
-                </svg>
-                <span>Sumic player preview</span>
-              </div>
+          <div class="promo-frame promo-frame-bare" id="promoFrame">
+            <div class="promo-video-wrap promo-video-feathered">
               <video
                 id="promoVideo"
                 class="promo-video"
@@ -131,16 +93,6 @@
                 preload="metadata"
                 aria-label="Sumic Android and web player feature showcase"
               ></video>
-            </div>
-
-            <div class="promo-fiber-strip" aria-hidden="true">
-              <svg class="fiber-wave-svg" viewBox="0 0 240 28" preserveAspectRatio="none">
-                <path class="fiber-path fiber-path-1" d="M 0,14 C 40,2 80,26 120,14 C 160,2 200,26 240,14" />
-                <path class="fiber-path fiber-path-2" d="M 0,17 C 48,27 92,3 140,16 C 184,26 212,6 240,16" />
-              </svg>
-              <span class="promo-fiber-caption">
-                SumicFiber &middot; Album-tuned ribbons &amp; Sumic Canvas
-              </span>
             </div>
           </div>
         </div>
