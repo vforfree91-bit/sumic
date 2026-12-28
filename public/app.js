@@ -1066,6 +1066,14 @@
       announce(`Playing ${track.title}`);
     },
 
+    toggleFpLike() {
+      if (!st.track) return;
+      const t = st.track;
+      S.toggleLike(t.id, t.title, t.author, t.thumbnail, t.duration || null);
+      const fpLikeBtn = document.getElementById('fpLikeBtn');
+      if (fpLikeBtn) fpLikeBtn.classList.toggle('active', isLiked(t.id));
+    },
+
     toggleLike(id, title, author, thumbnail, duration = null) {
       const track = { id, title, author, thumbnail, duration };
       const existing = st.liked.findIndex(item => item.id === id);
@@ -1919,6 +1927,9 @@
     // Background
     const bg = document.getElementById('fpBg');
     if (bg && t.thumbnail) bg.style.backgroundImage = `url(${t.thumbnail})`;
+
+    const fpLikeBtn = document.getElementById('fpLikeBtn');
+    if (fpLikeBtn) fpLikeBtn.classList.toggle('active', isLiked(t.id));
   }
 
   /* ── QUEUE ── */

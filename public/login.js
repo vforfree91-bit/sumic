@@ -19,9 +19,9 @@ import { initGhostFibers } from './ghost-fibers.js';
       mouseInteraction: true,
       pulseOnClick: true,
       glow: 0.42,
-      brightness: 0.56,
-      vignette: 0.5,
-      grain: 0.045
+      brightness: 0.52,
+      vignette: 0.55,
+      grain: 0.04
     });
   }
 
@@ -40,14 +40,21 @@ import { initGhostFibers } from './ghost-fibers.js';
   const loginForm = document.getElementById('loginForm');
   const guestBtn = document.getElementById('guestBtn');
   const loginError = document.getElementById('loginError');
-  const continueWebBtn = document.getElementById('continueWebBtn');
+  const tryWebBtn = document.getElementById('tryWebBtn');
 
-  if (continueWebBtn) {
-    continueWebBtn.addEventListener('click', () => {
-      const el = document.getElementById('userName');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        el.focus({ preventScroll: true });
+  if (tryWebBtn) {
+    tryWebBtn.addEventListener('click', () => {
+      let existing = null;
+      try {
+        existing = JSON.parse(localStorage.getItem('sumic_user') || 'null');
+      } catch {
+        existing = null;
+      }
+      if (existing) {
+        document.body.classList.add('fade-leaving');
+        setTimeout(() => { window.location.href = '/'; }, 160);
+      } else {
+        setUser({ name: 'Guest', email: '', guest: true });
       }
     });
   }
@@ -117,30 +124,44 @@ import { initGhostFibers } from './ghost-fibers.js';
     });
   }
 
-  // Cycling label below Sumic: Tracks -> Playlists -> Synced lyrics
+  // Exact Android RotatingText handwriting write-on reveal next to Sumic's "c"
   function initBrandCycle() {
     const el = document.getElementById('heroBrandCycle');
     if (!el) return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    const words = ['Tracks', 'Playlists', 'Synced lyrics'];
-    let idx = 0;
+    const words = ['Music', 'Feel', 'Tracks', 'Playlists', 'Vibes'];
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      el.textContent = words[0];
+      el.classList.add('written');
+      return;
+    }
 
-    setInterval(() => {
-      el.classList.add('switching');
+    let idx = 0;
+    const runWord = () => {
+      const word = words[idx];
+      el.textContent = word;
+      el.classList.remove('written', 'fading');
+      // Force reflow so write-on restarts cleanly from left pen edge
+      void el.offsetWidth;
+      const writeMs = Math.min(1250, Math.max(620, word.length * 145));
+      el.style.setProperty('--write-ms', `${writeMs}ms`);
+      el.classList.add('written');
+
       setTimeout(() => {
-        idx = (idx + 1) % words.length;
-        el.textContent = words[idx];
-        el.classList.remove('switching');
-      }, 180);
-    }, 2400);
+        el.classList.add('fading');
+        setTimeout(() => {
+          idx = (idx + 1) % words.length;
+          runWord();
+        }, 400);
+      }, writeMs + 1800);
+    };
+
+    runWord();
   }
 
   function applyDownloadUrl(url, tag) {
     latestDownloadUrl = url || FALLBACK_RELEASE_URL;
-    ['apkDownloadBtn', 'navGetAppBtn'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.href = latestDownloadUrl;
-    });
+    const el = document.getElementById('apkDownloadBtn');
+    if (el) el.href = latestDownloadUrl;
     if (tag) {
       const versionEl = document.getElementById('apkVersionTag');
       if (versionEl) versionEl.textContent = tag;
@@ -174,28 +195,21 @@ import { initGhostFibers } from './ghost-fibers.js';
       if (starEl && typeof data.stargazers_count === 'number') {
         starEl.textContent = data.stargazers_count.toLocaleString();
       }
-
-      const descEl = document.getElementById('ghRepoDesc');
-      const cleanedDesc = (data.description || '').trim();
-      if (descEl && cleanedDesc.length > 20) {
-        descEl.textContent = cleanedDesc;
-      }
     } catch {
       // Keep fallback GitHub card values
     }
   }
 
-  ['apkDownloadBtn', 'navGetAppBtn'].forEach(id => {
-    const btn = document.getElementById(id);
-    if (!btn) return;
-    btn.addEventListener('click', async (e) => {
+  const apkBtn = document.getElementById('apkDownloadBtn');
+  if (apkBtn) {
+    apkBtn.addEventListener('click', async (e) => {
       if (latestDownloadUrl === FALLBACK_RELEASE_URL) {
         e.preventDefault();
         await fetchLatestApk();
         window.open(latestDownloadUrl, '_blank', 'noopener');
       }
     });
-  });
+  }
 
   initPromoVideoControl();
   initBrandCycle();

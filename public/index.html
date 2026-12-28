@@ -48,13 +48,12 @@
       <div class="sidebar-scroll">
         <!-- HOME GROUP -->
         <div class="sidebar-group">
-          <div class="sidebar-group-label">Home</div>
-          <nav class="sidebar-nav" aria-label="Home Navigation">
-            <button class="sidebar-nav-item active" type="button" data-tab="home" onclick="S.tab('home')" title="For you">
+          <nav class="sidebar-nav" aria-label="Primary Navigation">
+            <button class="sidebar-nav-item active" type="button" data-tab="home" onclick="S.tab('home')" title="Home">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z" />
               </svg>
-              <span class="nav-label">For you</span>
+              <span class="nav-label">Home</span>
             </button>
             <button class="sidebar-nav-item" type="button" data-tab="trending" onclick="S.tab('trending')" title="Top charts">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -62,13 +61,6 @@
                 <polyline points="16 7 22 7 22 13" />
               </svg>
               <span class="nav-label">Top charts</span>
-            </button>
-            <button class="sidebar-nav-item" type="button" data-tab="search" onclick="S.tab('search')" title="Discover">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-              <span class="nav-label">Discover</span>
             </button>
           </nav>
         </div>
@@ -87,9 +79,7 @@
             </button>
             <button class="sidebar-nav-item" type="button" data-tab="liked" onclick="S.tab('liked')" title="Liked songs">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 18V5l12-2v13" />
-                <circle cx="6" cy="18" r="3" />
-                <circle cx="18" cy="16" r="3" />
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
               </svg>
               <span class="nav-label">Liked songs</span>
             </button>
@@ -113,70 +103,6 @@
               </svg>
               <span class="nav-label">Queue</span>
               <span class="nav-badge" id="qBadge"></span>
-            </button>
-          </nav>
-        </div>
-
-        <!-- GENRES GROUP -->
-        <div class="sidebar-group">
-          <div class="sidebar-group-label">Genres</div>
-          <nav class="sidebar-nav" aria-label="Genre Filters">
-            <button class="sidebar-genre-item active" type="button" data-genre="all" onclick="S.tab('home'); S.filterGenre('all')" title="All genres">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-              <span class="nav-label">All genres</span>
-            </button>
-            <button class="sidebar-genre-item" type="button" data-genre="rnb" onclick="S.tab('home'); S.filterGenre('rnb')" title="R&amp;B hits">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-              </svg>
-              <span class="nav-label">R&amp;B hits</span>
-            </button>
-            <button class="sidebar-genre-item" type="button" data-genre="pop" onclick="S.tab('home'); S.filterGenre('pop')" title="Pop global">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="2" y1="12" x2="22" y2="12" />
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-              </svg>
-              <span class="nav-label">Pop global</span>
-            </button>
-            <button class="sidebar-genre-item" type="button" data-genre="hiphop" onclick="S.tab('home'); S.filterGenre('hiphop')" title="Hip-hop">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                <line x1="12" y1="19" x2="12" y2="23" />
-                <line x1="8" y1="23" x2="16" y2="23" />
-              </svg>
-              <span class="nav-label">Hip-hop</span>
-            </button>
-            <button class="sidebar-genre-item" type="button" data-genre="indie" onclick="S.tab('home'); S.filterGenre('indie')" title="Indie &amp; alt">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <circle cx="12" cy="12" r="2" />
-                <line x1="12" y1="3" x2="12" y2="7" />
-              </svg>
-              <span class="nav-label">Indie &amp; alt</span>
-            </button>
-            <button class="sidebar-genre-item" type="button" data-genre="electronic" onclick="S.tab('home'); S.filterGenre('electronic')" title="Electronic">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-              </svg>
-              <span class="nav-label">Electronic</span>
-            </button>
-            <button class="sidebar-genre-item" type="button" data-genre="lofi" onclick="S.tab('home'); S.filterGenre('lofi')" title="Lo-fi &amp; chill">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              </svg>
-              <span class="nav-label">Lo-fi &amp; chill</span>
-            </button>
-            <button class="sidebar-genre-item" type="button" data-genre="rock" onclick="S.tab('home'); S.filterGenre('rock')" title="Rock">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M2 12h3l2-6 4 12 4-8 2 4 3-2h2" />
-              </svg>
-              <span class="nav-label">Rock</span>
             </button>
           </nav>
         </div>
@@ -212,16 +138,14 @@
           </div>
         </div>
         <div class="topbar-right">
-          <button class="topbar-likes-btn" type="button" onclick="S.tab('liked')">
+          <a id="topbarApkBtn" class="topbar-apk-btn" href="https://github.com/saurabh222007/sumic/releases/latest" target="_blank" rel="noopener">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            <span>My likes</span>
-          </button>
-          <button class="topbar-user-btn" type="button" onclick="S.openAccount()" aria-label="Account">
-            <span class="topbar-user-name" id="accountLabel">Account</span>
-            <span class="topbar-user-avatar" id="avatarBadge">U</span>
-          </button>
+            <span>Get app</span>
+          </a>
         </div>
       </header>
 
@@ -262,15 +186,15 @@
               </div>
             </div>
 
-            <!-- Genre Quick Pills (visible on smaller screens) -->
+            <!-- Single clean Genre Filter Strip (desktop + mobile) -->
             <div class="home-subnav-links" id="homeSubnavLinks">
               <button class="home-sub-btn active" type="button" data-genre="all" onclick="S.filterGenre('all')">All</button>
-              <button class="home-sub-btn" type="button" data-genre="rnb" onclick="S.filterGenre('rnb')">R&amp;B hits</button>
-              <button class="home-sub-btn" type="button" data-genre="pop" onclick="S.filterGenre('pop')">Pop global</button>
+              <button class="home-sub-btn" type="button" data-genre="rnb" onclick="S.filterGenre('rnb')">R&amp;B</button>
+              <button class="home-sub-btn" type="button" data-genre="pop" onclick="S.filterGenre('pop')">Pop</button>
               <button class="home-sub-btn" type="button" data-genre="hiphop" onclick="S.filterGenre('hiphop')">Hip-hop</button>
-              <button class="home-sub-btn" type="button" data-genre="indie" onclick="S.filterGenre('indie')">Indie &amp; alt</button>
+              <button class="home-sub-btn" type="button" data-genre="indie" onclick="S.filterGenre('indie')">Indie</button>
               <button class="home-sub-btn" type="button" data-genre="electronic" onclick="S.filterGenre('electronic')">Electronic</button>
-              <button class="home-sub-btn" type="button" data-genre="lofi" onclick="S.filterGenre('lofi')">Lo-fi &amp; chill</button>
+              <button class="home-sub-btn" type="button" data-genre="lofi" onclick="S.filterGenre('lofi')">Lo-fi</button>
               <button class="home-sub-btn" type="button" data-genre="rock" onclick="S.filterGenre('rock')">Rock</button>
             </div>
 
@@ -591,22 +515,22 @@
         </div>
       </div>
 
-      <!-- ═══ FULL-SCREEN PLAYER ═══ -->
+      <!-- ═══ FULL-SCREEN PLAYER (Modern Editorial Redesign) ═══ -->
       <div class="fullplayer" id="fullplayer">
         <div class="fp-bg" id="fpBg"></div>
 
         <!-- Top Header -->
         <div class="fp-header">
           <div class="fp-brand-mini">
-            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="22" height="22" aria-hidden="true">
               <path d="M 30.909,30.909 A 27,27 0 0,1 69.091,30.909" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
               <path d="M 76.080,43.012 A 27,27 0 0,1 56.988,76.080" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
               <path d="M 43.012,76.080 A 27,27 0 0,1 23.920,43.012" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" />
             </svg>
-            <span>Now playing</span>
+            <span class="sumic-lockup">Sumic<span class="sumic-helper">Play</span></span>
           </div>
           <div class="fp-tab-toggle">
-            <button class="fp-tab-btn active" id="fpTabSong" type="button" onclick="S.fpTab('song')">Song</button>
+            <button class="fp-tab-btn active" id="fpTabSong" type="button" onclick="S.fpTab('song')">Artwork</button>
             <button class="fp-tab-btn" id="fpTabLyric" type="button" onclick="S.fpTab('lyric')">Lyrics</button>
           </div>
           <button class="fp-exit-btn" type="button" aria-label="Collapse player" onclick="S.expand()" title="Minimize">
@@ -616,25 +540,28 @@
           </button>
         </div>
 
-        <!-- Center Content -->
+        <!-- Center Stage: Hero Artwork + Meta | Synced Lyrics -->
         <div class="fp-content" id="fpContent">
           <div class="fp-vinyl-section" id="fpVinylSection">
-            <div class="fp-vinyl-card">
-              <div class="fp-vinyl-record" id="fpDisc">
-                <div class="fp-vinyl-grooves"></div>
-                <div class="fp-vinyl-center-art" id="fpCenterArt">
-                  <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M9 18V5l12-2v13" />
-                    <circle cx="6" cy="18" r="3" />
-                    <circle cx="18" cy="16" r="3" />
-                  </svg>
-                </div>
-                <div class="fp-vinyl-hole"></div>
+            <div class="fp-artwork-stage" id="fpDisc">
+              <div class="fp-artwork-frame" id="fpCenterArt">
+                <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
               </div>
             </div>
-            <div class="fp-track-meta-center">
-              <h2 class="fp-center-title" id="fpTitle">Nothing playing</h2>
-              <p class="fp-center-artist" id="fpArt">--</p>
+            <div class="fp-track-meta-row">
+              <div class="fp-track-meta-center">
+                <h2 class="fp-center-title" id="fpTitle">Nothing playing</h2>
+                <p class="fp-center-artist" id="fpArt">--</p>
+              </div>
+              <button class="fp-like-btn" id="fpLikeBtn" type="button" aria-label="Like song" onclick="S.toggleFpLike()">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+              </button>
             </div>
           </div>
 
@@ -654,14 +581,17 @@
           </div>
 
           <div class="fp-controls-row">
-            <div class="fp-bar-track">
-              <div class="fp-bar-thumb" id="fpBarThumb">
+            <div class="fp-bar-left-slot">
+              <button class="fp-util-btn" type="button" aria-label="Queue" onclick="S.togglePlaylistDrawer()" title="Queue">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 18V5l12-2v13" />
-                  <circle cx="6" cy="18" r="3" />
-                  <circle cx="18" cy="16" r="3" />
+                  <line x1="8" y1="6" x2="21" y2="6" />
+                  <line x1="8" y1="12" x2="21" y2="12" />
+                  <line x1="8" y1="18" x2="21" y2="18" />
+                  <line x1="3" y1="6" x2="3.01" y2="6" />
+                  <line x1="3" y1="12" x2="3.01" y2="12" />
+                  <line x1="3" y1="18" x2="3.01" y2="18" />
                 </svg>
-              </div>
+              </button>
             </div>
 
             <div class="fp-bar-controls">
@@ -739,8 +669,10 @@
           if (!data || !data.assets) return;
           const apk = data.assets.find(a => a.name && a.name.endsWith('.apk'));
           if (apk && apk.browser_download_url) {
-            const btn = document.getElementById('homeApkDownloadBtn');
-            if (btn) btn.href = apk.browser_download_url;
+            ['homeApkDownloadBtn', 'topbarApkBtn'].forEach(id => {
+              const btn = document.getElementById(id);
+              if (btn) btn.href = apk.browser_download_url;
+            });
           }
           if (data.tag_name) {
             const sub = document.querySelector('#homeApkAd .apk-ad-sub');
