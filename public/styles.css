@@ -716,8 +716,9 @@ img {
 
 .hero-stats-row {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 14px;
   margin-top: 20px;
 }
 
@@ -737,6 +738,58 @@ img {
 .hero-stat-pill strong {
   color: var(--text-primary);
   font-weight: 600;
+}
+
+.hero-dev-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  padding: 2px 6px 2px 2px;
+  border-radius: var(--r-pill);
+  transition: color 150ms var(--ease-out);
+}
+
+.hero-dev-badge:hover {
+  color: var(--text-primary);
+}
+
+.hero-dev-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.hero-dev-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--bg-secondary);
+  display: block;
+}
+
+.hero-dev-sup {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  font-size: 10px;
+  line-height: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border-radius: 999px;
+  padding: 1px 4px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.hero-dev-name {
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .landing-getapp-btn {
